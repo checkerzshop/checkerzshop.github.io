@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Checkerz Money Pulse tile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#0a0a0b;color:#f4efe3;font:15px/1.5 Montserrat,system-ui,sans-serif}
+.t{min-height:100vh;padding:clamp(18px,3vw,32px);border:1px solid rgba(212,175,55,.4);border-radius:18px;background:radial-gradient(600px 320px at 100% 0,rgba(212,175,55,.2),transparent 65%),#0a0a0b;display:flex;flex-direction:column;gap:16px;justify-content:center}
+h2{font:700 clamp(28px,4vw,42px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0;color:#f3d98b}
+p{margin:6px 0 0;color:#b2ab9c}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.k div{border:1px solid rgba(212,175,55,.24);border-radius:12px;background:#141416;padding:8px 12px;font-size:12px;color:#b2ab9c}
+.k b{display:block;font:700 27px/1.1 "Cormorant Garamond",serif;color:#f3d98b}
+.c{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:14px;min-height:44px;padding:0 15px;border-radius:99px;border:1px solid rgba(212,175,55,.3);background:#141416;color:#f4efe3;cursor:pointer}
+button[aria-pressed=true]{background:#d4af37;color:#111;font-weight:600}
+.r{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.r strong{display:block;font-size:16px}.r span{font-size:13px;color:#f3d98b}.r small{color:#b2ab9c;font-size:13px}
+.go{flex:none;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;background:linear-gradient(100deg,#c79a2c,#f3d98b 55%,#d4af37);color:#111;font-weight:600;text-decoration:none}
+:focus-visible{outline:2px solid #f3d98b;outline-offset:3px}
+@media(max-width:640px){.k{grid-template-columns:1fr 1fr}.r{flex-direction:column;align-items:stretch}.go{justify-content:center}}
+</style>
+</head>
+<body>
+<main class="t">
+<div><h2 id="h">Money Pulse: what's changing for you?</h2><p>Free UK money guide. Tap what fits you.</p></div>
+<div class="k" id="k" hidden></div>
+<div class="c" id="c" hidden></div>
+<div class="r"><div id="n" aria-live="polite"><strong>See the money rules changing next, and what they cost you.</strong></div><a class="go" href="https://checkerzshop.github.io/" target="_blank" rel="noopener">See my changes</a></div>
+</main>
+<script>
+// Reads its figures from the main page, so it updates whenever that page does.
+(async()=>{try{
+const src=await (await fetch('./index.html',{cache:'no-cache'})).text();
+const doc=new DOMParser().parseFromString(src,'text/html');
+const $=i=>document.getElementById(i),un=s=>s.replace(/\\(.)/g,'$1');
+const k=[...doc.querySelectorAll('.kpi')].slice(0,4);
+k.forEach(x=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=x.querySelector('b').textContent;d.append(b,x.querySelector('span').textContent);$('k').append(d)});
+$('k').hidden=!k.length;
+const now=new Date();now.setHours(0,0,0,0);
+const S="'((?:\\\\.|[^'\\\\])*)'";
+const list=[...src.matchAll(new RegExp("\\{ d: '(\\d+)-(\\d+)-(\\d+)', t: "+S+", who: \\[([^\\]]*)\\], hit: "+S,'g'))].map(m=>({d:new Date(m[1],m[2]-1,m[3]),t:un(m[4]),w:m[5],h:un(m[6])})).filter(x=>x.d>=now).sort((a,b)=>a.d-b.d);
+if(!list.length)return;
+const show=id=>{const a=list.filter(x=>x.w.includes("'"+id+"'")),n=a[0];
+[...$('c').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===id));
+const box=$('n');box.textContent='';
+const add=(t,s)=>{const e=document.createElement(t);e.textContent=s;box.append(e)};
+if(!n){add('strong','Nothing new coming up for you right now.');return}
+const days=Math.round((n.d-now)/864e5);
+add('small',`${a.length} change${a.length>1?'s':''} ahead. Next: ${n.d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}${days?`, in ${days} day${days>1?'s':''}`:', today'}`);
+add('strong',n.t);add('span',n.h)};
+[['all','Everyone'],['emp','Employee'],['self','Self-employed'],['land','Landlord'],['save','Saver'],['pens','Pensioner'],['boss','Employer']].filter(([id])=>list.some(x=>x.w.includes("'"+id+"'"))).forEach(([id,l])=>{const b=document.createElement('button');b.type='button';b.dataset.w=id;b.textContent=l;b.onclick=()=>show(id);$('c').append(b)});
+$('c').hidden=false;show('all');
+}catch(e){}})();
+</script>
+</body>
+</html>
