@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>This or That: mileage rate or real car costs? | Checkerz</title>
-<meta name="description" content="Self-employed and use your own car? Pick a side, enter your figures and see whether the 55p mileage rate or your real car costs give you the bigger claim in 2026/27.">
+<title>This or That: claim by the mile or your actual car costs? | Checkerz</title>
+<meta name="description" content="Self-employed and use your own car? Pick one, enter your figures and see which takes more off your taxable profit in 2026/27: 55p a mile or your actual car costs.">
 <link rel="canonical" href="https://checkerzshop.github.io/this-or-that/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -63,7 +63,7 @@ header p{margin:12px auto 0;color:var(--mut);max-width:58ch}
 .sell h2{font-size:clamp(26px,3.4vw,36px)}
 .sell p{margin:8px 0 0;color:var(--mut);max-width:56ch}
 .fine{font-size:12px;color:var(--mut);margin:24px 0 0}
-@media(max-width:700px){.work{grid-template-columns:1fr}.pick{gap:10px}.side{min-height:190px;padding:16px}.or{top:48px}.out{order:-1}.brand span{display:none}.sell .btn{width:100%}}
+@media(max-width:700px){.work{grid-template-columns:1fr}.pick{gap:10px}.side{min-height:236px;padding:16px}.or{top:48px}.out{order:-1}.brand span{display:none}.sell .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -79,13 +79,13 @@ header p{margin:12px auto 0;color:var(--mut);max-width:58ch}
 
 <main class="wrap">
   <header>
-    <h1>Mileage rate or real car costs?</h1>
-    <p>You're self-employed and drive your own car for work. You can claim one or the other. Which would you pick?</p>
+    <h1>Claim by the mile, or claim your actual car costs?</h1>
+    <p>You're self-employed and drive your own car for work. There are two ways to count the cost, so you pay less tax. You can only use one. Which would you pick?</p>
   </header>
 
   <div class="pick">
-    <button class="side" type="button" data-s="m" aria-pressed="false"><b>Mileage rate</b><span>55p a mile, then 25p after 10,000</span></button>
-    <button class="side" type="button" data-s="r" aria-pressed="false"><b>Real car costs</b><span>The work share of what you spend</span></button>
+    <button class="side" type="button" data-s="m" aria-pressed="false"><b>Mileage rate</b><span>55p for each work mile, then 25p a mile after 10,000</span></button>
+    <button class="side" type="button" data-s="r" aria-pressed="false"><b>Actual car costs</b><span>The work share of your fuel, insurance, repairs, road tax and the car itself</span></button>
     <div class="or" aria-hidden="true">or</div>
   </div>
 
@@ -93,18 +93,18 @@ header p{margin:12px auto 0;color:var(--mut);max-width:58ch}
     <div class="f box">
       <h2>Now try your own figures</h2>
       <div class="two">
-        <div><label for="bm">Work miles a year</label><input id="bm" type="number" inputmode="numeric" min="0" value="9000"></div>
-        <div><label for="tm">All miles a year</label><input id="tm" type="number" inputmode="numeric" min="0" value="12000"></div>
+        <div><label for="bm">Miles you drive for work in a year</label><input id="bm" type="number" inputmode="numeric" min="0" value="9000"></div>
+        <div><label for="tm">All the miles you drive in a year</label><input id="tm" type="number" inputmode="numeric" min="0" value="12000"></div>
       </div>
-      <label for="rc">Yearly running costs: fuel, insurance, repairs, road tax (£)</label><input id="rc" type="number" inputmode="decimal" min="0" value="3600">
-      <label for="cv">What the car cost, if you're claiming for it for the first time (£)</label><input id="cv" type="number" inputmode="decimal" min="0" value="12000">
-      <label for="ct">Type of car</label><select id="ct"><option value="0.06">Over 50g/km CO2 (most cars)</option><option value="0.14">50g/km or less, used electric</option></select>
-      <label for="tx">Your tax band</label><select id="tx"><option value="0.26">Basic rate</option><option value="0.42">Higher rate</option></select>
+      <label for="rc">What you spend on fuel, insurance, repairs and road tax in a year (£)</label><input id="rc" type="number" inputmode="decimal" min="0" value="3600">
+      <label for="cv">What you paid for the car, if you haven't claimed for it before (£)</label><input id="cv" type="number" inputmode="decimal" min="0" value="12000">
+      <label for="ct">CO2 the car gives out per km (it's in your V5C log book)</label><select id="ct"><option value="0.06">Over 50g (most petrol, diesel)</option><option value="0.14">50g or less, or used electric</option></select>
+      <label for="tx">The top rate of income tax you pay</label><select id="tx"><option value="0.26">20% (basic rate)</option><option value="0.42">40% (higher rate)</option></select>
       <p class="err" id="err" role="alert" hidden></p>
     </div>
     <div class="out box" id="out">
       <div aria-live="polite"><p class="call" id="call"></p><p class="win" id="win"></p><p id="save"></p></div>
-      <div class="bars"><div style="display:block"><div><span>Mileage rate</span><span id="vm"></span></div><i id="im"></i></div><div style="display:block"><div><span>Real car costs</span><span id="vr"></span></div><i class="b" id="ir"></i></div></div>
+      <div class="bars"><div style="display:block"><div><span>Mileage rate</span><span id="vm"></span></div><i id="im"></i></div><div style="display:block"><div><span>Actual car costs</span><span id="vr"></span></div><i class="b" id="ir"></i></div></div>
       <button class="btn ghost" type="button" id="share">Ask a friend to pick</button>
     </div>
   </div>
@@ -112,19 +112,19 @@ header p{margin:12px auto 0;color:var(--mut);max-width:58ch}
   <section class="note box" id="note" hidden>
     <h2>Before you choose</h2>
     <ul>
-      <li>Start with the mileage rate and you must keep using it for that car.</li>
-      <li>Already claimed capital allowances on the car? You can't use the mileage rate for it.</li>
-      <li>This is for sole traders and partnerships of individuals, not limited companies. It covers 2026/27 and the first year of claiming.</li>
-      <li>Brand new electric cars and vans can get a bigger first-year claim, so this comparison doesn't suit them.</li>
+      <li>If you start with the mileage rate, you have to stick with it for as long as you use that car for work.</li>
+      <li>If you've already claimed tax relief on the price of the car (called capital allowances), you can't use the mileage rate for it.</li>
+      <li>This is for people who work for themselves, alone or in a partnership with other people. It isn't for limited companies. It covers the 2026/27 tax year, and the first year you claim for the car.</li>
+      <li>Don't use this for vans or brand new electric cars. You may be able to claim more for those in the first year.</li>
     </ul>
   </section>
 
   <section class="sell box">
-    <div><h2>One decision down. 49 to go.</h2><p>Salary or dividends? Sole trader or limited? Register for VAT or not? The This or That workbook answers all 50 with your own numbers and shows which are worth most to you.</p><p id="soon" hidden>On sale from 1 January 2027.</p></div>
+    <div><h2>One decision down. 49 to go.</h2><p>Salary or dividends? Sole trader or limited? Register for VAT or not? The This or That workbook works out all 50 using your own numbers, and shows which could save you the most.</p><p id="soon" hidden>On sale from 1 January 2027.</p></div>
     <a class="btn" href="https://payhip.com/b/e1R0s" target="_blank" rel="noopener">See the workbook, £29.99</a>
   </section>
 
-  <p class="fine">Estimate only, not tax advice. Tax saving uses England, Wales and Northern Ireland rates plus Class 4 National Insurance, and assumes all of the difference falls in one tax band. Checked 21 December 2026 against GOV.UK: <a href="https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles" target="_blank" rel="noopener">mileage rates</a>, <a href="https://www.gov.uk/work-out-capital-allowances/rates-and-pools" target="_blank" rel="noopener">car allowances</a>, <a href="https://www.gov.uk/self-employed-national-insurance-rates" target="_blank" rel="noopener">National Insurance</a>.</p>
+  <p class="fine">This is an estimate, not tax advice. The tax saving uses the income tax rates for England, Wales and Northern Ireland (Scotland's are different), plus the National Insurance self-employed people pay on their profits (Class 4). It assumes the whole difference is taxed at the one rate you chose. Checked 21 December 2026 against GOV.UK: <a href="https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles" target="_blank" rel="noopener">mileage rates</a>, <a href="https://www.gov.uk/work-out-capital-allowances/rates-and-pools" target="_blank" rel="noopener">claiming for the price of a car</a>, <a href="https://www.gov.uk/self-employed-national-insurance-rates" target="_blank" rel="noopener">National Insurance</a>.</p>
 </main>
 
 <script>
@@ -136,15 +136,15 @@ const num = (i) => Math.max(0, +$(i).value || 0);
 function run() {
   const bm = num('bm'), tm = num('tm'), bad = !tm || bm > tm;
   $('err').hidden = !bad;
-  $('err').textContent = bad ? 'All miles must be at least as many as your work miles.' : '';
+  $('err').textContent = bad ? "Your work miles can't be more than all the miles you drive. Please check both numbers." : '';
   $('out').style.opacity = bad ? .35 : 1;
   if (bad) return;
   const m = Math.min(bm, 10000) * .55 + Math.max(bm - 10000, 0) * .25;
   const r = (num('rc') + num('cv') * +$('ct').value) * bm / tm;
   const d = Math.abs(Math.round(m) - Math.round(r)), w = m >= r ? 'm' : 'r', top = Math.max(m, r, 1);
-  $('call').textContent = !d ? 'Nothing in it.' : w === side ? 'Good call. You picked the winner.' : 'Not this time. The other side wins.';
-  $('win').textContent = !d ? "It's a tie" : (w === 'm' ? 'Mileage wins by ' : 'Real costs win by ') + gbp(d);
-  $('save').textContent = !d ? 'Both give you the same claim.' : "That's the extra you could claim in the year, worth about " + gbp(d * +$('tx').value) + ' off your tax and National Insurance.';
+  $('call').textContent = !d ? 'There is no difference.' : w === side ? 'Good call. You picked the bigger claim.' : 'Not this time. The other one gives you more.';
+  $('win').textContent = !d ? "It's a draw" : (w === 'm' ? 'Mileage rate wins by ' : 'Actual costs win by ') + gbp(d);
+  $('save').textContent = !d ? 'You can claim the same amount either way.' : "That's how much more you could claim in the year. It could cut your tax and National Insurance by about " + gbp(d * +$('tx').value) + '.';
   $('vm').textContent = gbp(m); $('vr').textContent = gbp(r);
   $('im').style.width = m / top * 100 + '%'; $('ir').style.width = r / top * 100 + '%';
 }
@@ -158,7 +158,7 @@ document.querySelectorAll('.side').forEach((b) => b.onclick = () => {
 });
 ['bm', 'tm', 'rc', 'cv', 'ct', 'tx'].forEach((i) => $(i).addEventListener('input', run));
 $('share').onclick = async () => {
-  const text = 'Self-employed and drive for work: mileage rate or real car costs? Pick a side:', url = 'https://checkerzshop.github.io/this-or-that/';
+  const text = 'Self-employed and drive for work: would you claim by the mile, or claim your actual car costs? Pick one:', url = 'https://checkerzshop.github.io/this-or-that/';
   try {
     if (navigator.share) return await navigator.share({ text, url });
     await navigator.clipboard.writeText(text + ' ' + url); $('share').textContent = 'Link copied';
