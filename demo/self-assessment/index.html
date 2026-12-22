@@ -48,7 +48,9 @@ header p{margin:8px auto 0;color:var(--mut);max-width:60ch}
 .fine{font-size:13px;color:var(--mut);padding-bottom:34px}
 .brand{margin-right:auto}
 .screen img{display:block;width:100%;height:auto;pointer-events:none;-webkit-touch-callout:none}
-.screen{cursor:pointer}
+.screen{cursor:pointer;overflow-x:auto}
+.swipe{display:none}
+@media(max-width:760px){.screen img{width:auto;max-width:none;height:min(560px,70vh)}.screen img.wide{height:auto;width:760px}.swipe{display:block;background:#0b0d0a;color:#d9cfb0;font-size:13px;text-align:center;padding:6px}}
 .step button{flex:none}
 @media(max-width:760px){.brand span,.bar span{display:none}.sell .btn{width:100%}.step{padding-inline:10px}.step p{font-size:13px}}
 @media print{.app{display:none}}
@@ -69,21 +71,22 @@ header p{margin:8px auto 0;color:var(--mut);max-width:60ch}
     <div class="bar"><b>Self Assessment Organiser 2025/26</b><span>Example copy, view only</span></div>
     <div class="tabs" role="tablist" aria-label="Workbook screens" id="tabs"></div>
     <div class="screen" id="screen" role="tabpanel"></div>
+    <p class="swipe">Swipe the picture sideways to see it all</p>
     <div class="step"><button type="button" id="prev">Back</button><p id="cap"></p><button type="button" id="next">Next</button></div>
   </div>
   <section class="sell"><div><h2>Now do it with your own figures</h2><p>The full Excel workbook has every section, a finished example and a PDF guide. One-off price, no subscription, and a 7-day refund if it isn't right for you.</p><p id="soon" hidden>On sale from 1 January 2027.</p></div>
   <a class="btn" href="https://payhip.com/b/XHRL5">See the workbook, £19.99</a></section>
-  <p class="fine">Pictures of five screens, recreated from the Excel workbook with example figures, so the layout differs a little. Some detail is blurred. The workbook needs desktop Excel. It gives an estimate, not tax advice. You file your return on GOV.UK, and HMRC's own calculation is the one that counts. © Checkerz. Please don't copy or reuse this demo.</p>
+  <p class="fine">These are pictures of five screens from the real Excel workbook, filled in with example figures. The workbook needs desktop Excel. It gives an estimate, not tax advice. You file your return on GOV.UK, and HMRC's own calculation is the one that counts. © Checkerz. Please don't copy or reuse this demo.</p>
 </main>
 <script>
 {
 const $ = (i) => document.getElementById(i);
-const T = [["start", "Start Here", "Your bill so far, what to pay by 31 January and your next step.", "Start Here dashboard: 27 days left, a bill of £4,298.84 and £4,034.76 to pay by 31 January, with a menu of sections.", 1674, 1381, 716, 2980], ["about", "About You", "Answer Yes or No, and the sections you don't need go grey on Start Here.", "About You: Yes or No questions, each with what to do next.", 1674, 1414, 716, 2476], ["tax", "Tax Estimate", "What you owe, and where the tax comes from.", "Tax Estimate: total tax £4,298.84, with bars showing £3,594.80 Income Tax and £704.04 National Insurance.", 1674, 1067, 716, 1782], ["save", "Save Tax", "See what a forgotten cost would save, without changing your real figures.", "Save Tax: £250 more business costs would save £65, plus reliefs Sam may have missed.", 1674, 811, 716, 942], ["boxes", "Return Boxes", "The figure for each HMRC box, in order, ready to copy across.", "Return Boxes: the figure to type into each HMRC box.", 1674, 1114, 716, 2442]];
+const T = [["1", "Start Here", "Your bill so far, what to pay by 31 January and your next step.", "Start Here dashboard: 27 days left, a bill of £4,298.84 and £4,034.76 to pay by 31 January, with a menu of sections.", 2472, 1356], ["2", "About You", "Answer Yes or No, and the sections you don't need go grey on Start Here.", "About You: Yes or No questions, each with what to do next.", 2472, 1480], ["3", "Tax Estimate", "What you owe, and where the tax comes from.", "Tax Estimate: total tax £4,298.84, with bars showing £3,594.80 Income Tax and £704.04 National Insurance.", 2472, 1126], ["4", "Save Tax", "See what a forgotten cost would save, without changing your real figures.", "Save Tax: £250 more business costs would save £65, plus reliefs Sam may have missed.", 2472, 1295], ["5", "Return Boxes", "The figure for each HMRC box, in order, ready to copy across.", "Return Boxes: the figure to type into each HMRC box.", 2472, 1287]];
 let cur = 0;
 function show(i, move) {
   cur = i;
-  const [k, , cap, alt, w, h, mw, mh] = T[i];
-  $('screen').innerHTML = `<picture><source media="(max-width:760px)" srcset="${k}-m.webp" width="${mw}" height="${mh}"><img src="${k}-d.webp" width="${w}" height="${h}" alt="${alt}" draggable="false"></picture>`;
+  const [k, , cap, alt, w, h] = T[i];
+  $('screen').innerHTML = `<img src="${k}.webp" width="${w}" height="${h}" alt="${alt}" draggable="false" class="${w / h > 1.35 ? 'wide' : ''}">`; $('screen').scrollLeft = 0;
   [...$('tabs').children].forEach((b, n) => b.setAttribute('aria-selected', n === i));
   $('cap').textContent = cap;
   $('prev').disabled = i === 0; $('next').textContent = i === T.length - 1 ? 'Start again' : 'Next';
