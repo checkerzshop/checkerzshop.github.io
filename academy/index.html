@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Excel Academy: free Excel lessons for beginners | Checkerz</title>
 <meta name="description" content="Free, calm Excel video lessons in plain English. One formula at a time, with everyday small business examples.">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://checkerzshop.github.io/academy/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,7 +30,7 @@ main h2{font-size:clamp(28px,4vw,38px);margin:6px 0 18px}
 .c{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
 .v{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000;overflow:hidden}button.v{cursor:pointer}
 .v img,.v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-.v .p{position:absolute;right:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.6)}button.v:hover .p{background:var(--gold2)}
+.v .p{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.6)}button.v:hover .p{background:var(--gold2)}
 .soon img{opacity:.38}.soon .w{position:absolute;inset:auto 14px 14px auto;background:var(--bg);border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
 .t{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}.t h3{font-size:18px;line-height:1.35;font-weight:600}.t p{margin:4px 0 0;color:var(--mut);font-size:14px}
 .f{margin-top:auto;padding-top:14px;display:flex;gap:8px;align-items:center}.f code{flex:1;overflow-wrap:anywhere;font:500 14px/1.4 ui-monospace,Consolas,monospace;background:#0e0e10;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--gold2)}
@@ -59,18 +58,18 @@ main h2{font-size:clamp(28px,4vw,38px);margin:6px 0 18px}
 <script>
 // To add a lesson: add a line, put its picture in img/ and paste the YouTube video code into "yt".
 const LESSONS=[
-  {"id": "sum", "yt": "", "title": "Add up a list", "topic": "SUM", "len": "1 min", "formula": "=SUM(B5:B10)"},
-  {"id": "countif", "yt": "", "title": "Count who hasn't paid", "topic": "COUNTIF", "len": "1 min", "formula": "=COUNTIF(B5:B11,\"No\")"},
-  {"id": "vat", "yt": "", "title": "Add 20% VAT to your prices", "topic": "One short formula", "len": "1 min", "formula": "=B5*1.2"},
-  {"id": "average", "yt": "", "title": "Find your average month", "topic": "AVERAGE", "len": "1 min", "formula": "=AVERAGE(B5:B10)"},
-  {"id": "today", "yt": "", "title": "See how many days late a payment is", "topic": "TODAY", "len": "1 min", "formula": "=TODAY()-B5"},
-  {"id": "if", "yt": "", "title": "Let Excel decide for you", "topic": "IF", "len": "1 min", "formula": "=IF(B5<10,\"Reorder\",\"OK\")"},
-  {"id": "sumif", "yt": "", "title": "Total just one type of cost", "topic": "SUMIF", "len": "1 min", "formula": "=SUMIF(A5:A11,\"Fuel\",B5:B11)"},
-  {"id": "max", "yt": "", "title": "Find your biggest bill", "topic": "MAX and MIN", "len": "1 min", "formula": "=MAX(B5:B10)"},
-  {"id": "percent", "yt": "", "title": "See which jobs pay you best", "topic": "Profit percentage", "len": "1 min", "formula": "=C5/B5"},
-  {"id": "vlookup", "yt": "", "title": "Find any price in a list", "topic": "VLOOKUP", "len": "1 min", "formula": "=VLOOKUP(D5,A5:B10,2,FALSE)"},
-  {"id": "overdue", "yt": "", "title": "Make overdue invoices turn red", "topic": "Conditional formatting", "len": "2 min", "formula": "=AND($D5<TODAY(),$E5=\"No\")"},
-  {"id": "formulas", "yt": "", "title": "Five formulas in two minutes", "topic": "A quick recap", "len": "2 min", "formula": ""}
+  {"id": "sum", "yt": "qqHrIOgt1zg", "title": "Add up a list", "topic": "SUM", "len": "1 min", "formula": "=SUM(B5:B10)"},
+  {"id": "countif", "yt": "vXn7zpli0Ew", "title": "Count who hasn't paid", "topic": "COUNTIF", "len": "1 min", "formula": "=COUNTIF(B5:B11,\"No\")"},
+  {"id": "vat", "yt": "6pKkSAUm1oc", "title": "Add 20% VAT to your prices", "topic": "One short formula", "len": "1 min", "formula": "=B5*1.2"},
+  {"id": "average", "yt": "t6wHndpqJIo", "title": "Find your average month", "topic": "AVERAGE", "len": "1 min", "formula": "=AVERAGE(B5:B10)"},
+  {"id": "today", "yt": "axNafkb-kAA", "title": "See how many days late a payment is", "topic": "TODAY", "len": "1 min", "formula": "=TODAY()-B5"},
+  {"id": "if", "yt": "MEXp7dW461Q", "title": "Let Excel decide for you", "topic": "IF", "len": "1 min", "formula": "=IF(B5<10,\"Reorder\",\"OK\")"},
+  {"id": "sumif", "yt": "SQz_OVMU6vU", "title": "Total just one type of cost", "topic": "SUMIF", "len": "1 min", "formula": "=SUMIF(A5:A11,\"Fuel\",B5:B11)"},
+  {"id": "max", "yt": "64T1Y3yBMH4", "title": "Find your biggest bill", "topic": "MAX and MIN", "len": "1 min", "formula": "=MAX(B5:B10)"},
+  {"id": "percent", "yt": "GCS2SWw-oVA", "title": "See which jobs pay you best", "topic": "Profit percentage", "len": "1 min", "formula": "=C5/B5"},
+  {"id": "vlookup", "yt": "yNDCmWKYdFI", "title": "Find any price in a list", "topic": "VLOOKUP", "len": "1 min", "formula": "=VLOOKUP(D5,A5:B10,2,FALSE)"},
+  {"id": "overdue", "yt": "vNu_rNVghI8", "title": "Make overdue invoices turn red", "topic": "Conditional formatting", "len": "2 min", "formula": "=AND($D5<TODAY(),$E5=\"No\")"},
+  {"id": "formulas", "yt": "W_P2SbIBF5U", "title": "Five formulas in two minutes", "topic": "A quick recap", "len": "2 min", "formula": ""}
 ];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 for(const l of LESSONS){
