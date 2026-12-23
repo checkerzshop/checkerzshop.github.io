@@ -22,23 +22,56 @@ nav .wrap{display:flex;align-items:center;gap:14px;height:56px}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none}.brand b{font-family:var(--serif);font-size:22px;color:var(--gold2)}.brand span{color:var(--mut);font-size:12px}
 nav .mp{font-size:13px;color:var(--mut);text-decoration:none;padding:12px 0}nav .first{margin-left:auto}
 nav .shop{padding:9px 16px;border-radius:999px;background:var(--gold);color:#111;font-weight:600;font-size:13px;text-decoration:none}
-header{padding:clamp(34px,6vw,70px) 0 34px;background:radial-gradient(700px 320px at 80% 0,rgba(212,175,55,.2),transparent 70%)}
-header h1{font-size:clamp(42px,7vw,76px);color:var(--gold2)}
-header p{margin:14px 0 0;color:var(--ink);max-width:56ch;font-size:18px}header .s{color:var(--mut);font-size:15px;margin-top:8px}
-main h2{font-size:clamp(28px,4vw,38px);margin:6px 0 18px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:22px}
-.c{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
-.v{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000;overflow:hidden}button.v{cursor:pointer}
-.v img,.v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-.v .p{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.6)}button.v:hover .p{background:var(--gold2)}
-.soon img{opacity:.38}.soon .w{position:absolute;inset:auto 14px 14px auto;background:var(--bg);border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
-.t{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}.t h3{font-size:18px;line-height:1.35;font-weight:600}.t p{margin:4px 0 0;color:var(--mut);font-size:14px}
 .f{margin-top:auto;padding-top:14px;display:flex;gap:8px;align-items:center}.f code{flex:1;overflow-wrap:anywhere;font:500 14px/1.4 ui-monospace,Consolas,monospace;background:#0e0e10;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--gold2)}
 .f button{min-height:42px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--gold2);font-size:14px;font-weight:600;cursor:pointer}
 .sell{margin:40px 0 0;padding:28px;border:1px solid var(--gold);border-radius:16px;background:var(--panel);display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between}.sell h2{margin:0}.sell p{margin:8px 0 0;color:var(--mut);max-width:56ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:linear-gradient(100deg,#c79a2c,#f3d98b 55%,#d4af37);color:#111;font-weight:600;text-decoration:none}
 .fine{font-size:13px;color:var(--mut);margin:26px 0 44px}
 @media(max-width:640px){.brand span,nav .second{display:none}nav .mp{white-space:nowrap}nav .wrap{gap:12px}.sell .btn{width:100%}}
+.brand,.topbar a{min-height:44px}
+nav .mp,nav .shop{display:inline-flex;align-items:center;min-height:44px}
+nav .mp:hover,.side a:hover{color:var(--gold2)}
+.hero{padding:34px 0 30px;background:radial-gradient(700px 320px at 80% 0,rgba(212,175,55,.2),transparent 70%)}
+.hero h1{font-size:clamp(40px,6vw,60px);color:var(--gold2)}.hero p{margin:8px 0 18px;font-size:18px;max-width:58ch}
+.find{display:flex;align-items:center;gap:10px;max-width:640px;background:#fff;border-radius:14px;padding:0 16px;color:#111}
+.find:focus-within{outline:3px solid var(--gold2);outline-offset:3px}
+.find input{flex:1;min-height:56px;border:0;background:none;color:#111;font:500 17px Montserrat,system-ui,sans-serif;outline:0}.find input::placeholder{color:#5c574c}
+.find input::-webkit-search-cancel-button{display:none}
+.find button{border:0;background:none;color:#5b4508;font-weight:600;min-height:44px;cursor:pointer}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;color:var(--mut);font-size:14px}
+.try button{min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:0 16px;font-size:14px;cursor:pointer}.try button:hover{border-color:var(--gold)}
+.view{padding:30px 0 8px}.view h2{font-size:clamp(28px,4vw,36px);margin:0 0 6px}.view h2+.lead{margin:0 0 18px;color:var(--mut)}
+.view section{margin-bottom:46px}
+.start{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.big{display:block;text-decoration:none;color:var(--ink)}.big strong{display:block;font-size:20px;margin-top:12px;line-height:1.3}.big small{color:var(--mut);font-size:14px}
+.pic{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 75% 20%,#3a2d0a,#0c0b09 65%);border:1px solid var(--line);text-align:center;color:var(--gold2);font-weight:600;padding:6px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.row .pic{font-size:12px;line-height:1.25;border-radius:8px}
+.pic i{position:absolute;right:12px;bottom:12px;width:52px;height:52px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+ol.path,ol.rows,ul.rows{list-style:none;margin:0;padding:0}
+.path a{display:flex;align-items:center;gap:14px;min-height:46px;padding:6px 10px;border-radius:10px;color:var(--ink);text-decoration:none}.path a:hover,.row:hover{background:var(--panel2)}
+.n{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-size:13px;font-weight:600}.done .n{background:var(--gold);color:#111}
+.path span:last-child{margin-left:auto;color:var(--mut);font-size:13px;text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.tile{display:flex;flex-direction:column;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);text-decoration:none}.tile:hover{border-color:var(--gold);background:var(--panel2)}
+.tile b{font-size:17px;line-height:1.3;font-weight:600}.tile span{color:var(--mut);font-size:14px;margin:4px 0 12px}.tile em{margin-top:auto;font-style:normal;color:var(--gold2);font-size:14px;font-weight:600}
+.next{color:var(--mut);font-size:14px;margin:16px 0 0}
+.cols{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:start}
+.side{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;scrollbar-width:thin}.side a{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:14px;line-height:1.35}.side a[aria-current]{background:var(--panel2);color:var(--gold2);font-weight:600}
+.pick{display:none;width:100%;min-height:48px;background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:10px;padding:0 12px;font:500 16px Montserrat,system-ui,sans-serif;margin-bottom:20px}
+.row{display:grid;grid-template-columns:28px 132px minmax(0,1fr);gap:16px;align-items:center;padding:10px;border-radius:12px;color:var(--ink);text-decoration:none}.row b{display:block;font-weight:600;font-size:17px;line-height:1.35}.row small{color:var(--mut);font-size:14px}
+.rows li+li{border-top:1px solid rgba(212,175,55,.12)}
+.rows.two{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:4px 20px}.rows.two li{border:0}.rows.two .row{grid-template-columns:132px minmax(0,1fr)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:none}
+.lesson{max-width:860px}.play{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.play iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play button,.play a{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer}.play .pic{height:100%;border:0;border-radius:0;font-size:28px}.play .pic i{width:72px;height:72px;right:20px;bottom:20px}
+.lesson h1{font-size:clamp(30px,4.5vw,42px);color:var(--gold2);margin:18px 0 4px}.lesson .m{margin:0;color:var(--mut)}
+.f{padding-top:18px;max-width:640px}.f code{font-size:16px}.f button{min-height:46px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.act a,.act button{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold2);font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}.act .go{background:var(--gold);color:#111}
+@media(max-width:820px){.start,.cols{grid-template-columns:minmax(0,1fr)}.side{display:none}.pick{display:block}}
+@media(max-width:520px){.row{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:10px 0}.row .n{display:none}.rows.two .row{grid-template-columns:104px minmax(0,1fr)}.row b{font-size:16px}.act a,.act button{flex:1 1 100%;justify-content:center}.hero{padding-top:22px}nav .wrap{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:640px){nav .second{display:none}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:14px}.tile span{display:none}.tile b{font-size:15px;margin-bottom:8px}.view{padding-top:22px}.path span:last-child{display:none}}
 </style>
 </head>
 <body>
@@ -48,62 +81,139 @@ main h2{font-size:clamp(28px,4vw,38px);margin:6px 0 18px}
   <a class="mp second" href="../this-or-that/">This or That</a>
   <a class="shop" href="https://payhip.com/Checkerz">Shop</a>
 </div></nav>
-<header><div class="wrap"><h1>Excel Academy</h1><p>Free, calm Excel lessons in plain English. One formula at a time, so you can follow along on your own screen.</p><p class="s">Shown in Microsoft 365. Also works in Excel 2016 and later.</p></div></header>
+<header class="hero"><div class="wrap"><h1>Excel Academy</h1><p>Free Excel lessons in plain English. One thing at a time, most in about a minute.</p>
+<form class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the lessons" placeholder="What do you want to do?"><button type="button" id="clear" hidden>Clear</button></form>
+<div class="try"><span>Try</span><button type="button">VAT</button><button type="button">chart</button><button type="button">date</button><button type="button">hasn't paid</button><button type="button">#####</button></div></div></header>
 <main class="wrap">
-  <h2>Excel essentials</h2>
-  <div class="g" id="g"></div>
+  <div class="view" id="view"></div>
   <section class="sell"><div><h2>Rather have it done for you?</h2><p>Our ready-made workbooks do the sums. You just type in your numbers.</p></div><a class="btn" href="https://payhip.com/Checkerz">See the toolkits</a></section>
-  <p class="fine">All names and figures in the lessons are made-up examples. Emma's voice is AI-generated. Microsoft and Excel are trademarks of Microsoft. Checkerz isn't connected with Microsoft.</p>
+  <p class="fine">Shown in Microsoft 365. Most lessons also work in Excel 2016 and later; any that need a newer version say so. All names and figures in the lessons are made-up examples. Emma's voice is AI-generated. Microsoft and Excel are trademarks of Microsoft. Checkerz isn't connected with Microsoft.</p>
 </main>
 <script>
-// To add a lesson: add a line, put its picture in img/ and paste the YouTube video code into "yt".
-const LESSONS=[
-  {"id": "sum", "yt": "qqHrlOgt1zg", "title": "Add up a list", "topic": "SUM", "len": "1 min", "formula": "=SUM(B5:B10)"},
-  {"id": "countif", "yt": "vXn7zpli0Ew", "title": "Count who hasn't paid", "topic": "COUNTIF", "len": "1 min", "formula": "=COUNTIF(B5:B11,\"No\")"},
-  {"id": "vat", "yt": "6pKkSAUm1oc", "title": "Add 20% VAT to your prices", "topic": "One short formula", "len": "1 min", "formula": "=B5*1.2"},
-  {"id": "average", "yt": "t6wHndpqJIo", "title": "Find your average month", "topic": "AVERAGE", "len": "1 min", "formula": "=AVERAGE(B5:B10)"},
-  {"id": "today", "yt": "axNafkb-kAA", "title": "See how many days late a payment is", "topic": "TODAY", "len": "1 min", "formula": "=TODAY()-B5"},
-  {"id": "if", "yt": "MEXp7dW461Q", "title": "Let Excel decide for you", "topic": "IF", "len": "1 min", "formula": "=IF(B5<10,\"Reorder\",\"OK\")"},
-  {"id": "sumif", "yt": "SQz_OVMU6vU", "title": "Total just one type of cost", "topic": "SUMIF", "len": "1 min", "formula": "=SUMIF(A5:A11,\"Fuel\",B5:B11)"},
-  {"id": "max", "yt": "64T1Y3yBMH4", "title": "Find your biggest bill", "topic": "MAX and MIN", "len": "1 min", "formula": "=MAX(B5:B10)"},
-  {"id": "percent", "yt": "GCS2SWw-oVA", "title": "See which jobs pay you best", "topic": "Profit percentage", "len": "1 min", "formula": "=C5/B5"},
-  {"id": "vlookup", "yt": "yNDCmWKYdFI", "title": "Find any price in a list", "topic": "VLOOKUP", "len": "1 min", "formula": "=VLOOKUP(D5,A5:B10,2,FALSE)"},
-  {"id": "overdue", "yt": "vNu_rNVghI8", "title": "Make overdue invoices turn red", "topic": "Conditional formatting", "len": "2 min", "formula": "=AND($D5<TODAY(),$E5=\"No\")"},
-  {"id": "formulas", "yt": "W_P2SbIBF5U", "title": "Five formulas in two minutes", "topic": "A quick recap", "len": "2 min", "formula": ""},
-  {"id": "freeze", "yt": "-WrLTfn5yUE", "title": "Keep your headings in view", "topic": "Freeze the top row", "len": "1 min", "formula": ""},
-  {"id": "dropdown", "yt": "-P4s9LQ5Zq8", "title": "Make a drop-down list", "topic": "Data Validation", "len": "1 min", "formula": ""},
-  {"id": "sort", "yt": "abqmXqdIoM8", "title": "Put any list in order", "topic": "Sort A to Z", "len": "1 min", "formula": ""},
-  {"id": "filter", "yt": "DGHH3N73vb4", "title": "Show only who hasn't paid", "topic": "Filter", "len": "1 min", "formula": ""},
-  {"id": "chart", "yt": "N4AJt1xuMc0", "title": "Make your first chart", "topic": "Column chart", "len": "1 min", "formula": ""},
-  {"id": "dups", "yt": "oNxEHoQzE6o", "title": "Remove repeated customers", "topic": "Remove Duplicates", "len": "1 min", "formula": ""},
-  {"id": "dollar", "yt": "FVTApospH-8", "title": "Stop your formula going wrong", "topic": "Dollar signs and F4", "len": "1 min", "formula": "=B5*$B$2"},
-  {"id": "increase", "yt": "j2Xvl7jGfn4", "title": "See how much costs have gone up", "topic": "Percentage increase", "len": "1 min", "formula": "=(C5-B5)/B5"},
-  {"id": "vatoff", "yt": "O3IvK6iGVcE", "title": "Take the VAT off a price", "topic": "One short formula", "len": "1 min", "formula": "=B5/1.2"},
-  {"id": "names", "yt": "XB-4y5fxyIU", "title": "Join first and last names", "topic": "The & sign", "len": "1 min", "formula": "=A5&\" \"&B5"},
-  {"id": "split", "yt": "iHjfRwEwjFA", "title": "Split names into two columns", "topic": "Flash Fill", "len": "1 min", "formula": ""},
-  {"id": "pie", "yt": "vZeS3D0EBBw", "title": "Make a pie chart", "topic": "Pie chart", "len": "1 min", "formula": ""},
-  {"id": "iferror", "yt": "x1-PhQAd6qI", "title": "Hide ugly errors", "topic": "IFERROR", "len": "1 min", "formula": "=IFERROR(B5/C5,\"No jobs\")"},
-  {"id": "round", "yt": "8-Fo_jpH89k", "title": "Round to the nearest penny", "topic": "ROUND", "len": "1 min", "formula": "=ROUND(B5/C5,2)"},
-  {"id": "counta", "yt": "SDoO1vvqBiY", "title": "Count how many are filled in", "topic": "COUNTA", "len": "1 min", "formula": "=COUNTA(B5:B11)"},
-  {"id": "hashes", "yt": "mUZ4cgrXXZc", "title": "Fix ##### in your cells", "topic": "Column width", "len": "1 min", "formula": ""},
-  {"id": "onepage", "yt": "EwSF_KsfMPM", "title": "Print it on one page", "topic": "Page Layout", "len": "1 min", "formula": ""},
-  {"id": "autofill", "yt": "2iO32qiUHn8", "title": "Fill in months and dates", "topic": "AutoFill", "len": "1 min", "formula": ""},
-  {"id": "replace", "yt": "yKrbhgIYF0g", "title": "Change a word everywhere", "topic": "Ctrl + H", "len": "1 min", "formula": ""},
-  {"id": "autosum", "yt": "1fMBwZnTELY", "title": "Add up with one shortcut", "topic": "Alt + =", "len": "1 min", "formula": ""}
+// Topics, in the order they show. A topic with no lessons yet is listed under "Coming next".
+const COURSES=[
+  {"id": "first", "title": "First steps", "text": "Never used Excel? Begin here and go in order."},
+  {"id": "totals", "title": "Adding up and totals", "text": "Totals, averages and rounding."},
+  {"id": "prices", "title": "Percentages, VAT and pricing", "text": "Price jobs properly and see your profit."},
+  {"id": "tidy", "title": "Sort, filter and tidy", "text": "Turn a messy list into one you can use."},
+  {"id": "look", "title": "Make it look right", "text": "Clear, professional sheets."},
+  {"id": "text", "title": "Names and text", "text": "Join, split and clean up words."},
+  {"id": "dates", "title": "Dates, hours and deadlines", "text": "Due dates, timesheets and working days."},
+  {"id": "decide", "title": "Decisions and counting", "text": "Let Excel check, count and flag for you."},
+  {"id": "lookup", "title": "Looking things up", "text": "Find a price, a name or a match."},
+  {"id": "charts", "title": "Charts and graphs", "text": "Show your numbers at a glance."},
+  {"id": "pivots", "title": "PivotTables and dashboards", "text": "Sum up hundreds of rows in seconds."},
+  {"id": "fix", "title": "Fix a problem", "text": "Something gone wrong? Find the fix."},
+  {"id": "print", "title": "Print, share and protect", "text": "Send it out looking right."},
+  {"id": "build", "title": "Build it yourself", "text": "Put it together in a real sheet."}
 ];
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-let soon=0;
-for(const l of LESSONS){
-  if(l.from&&Date.now()<Date.parse(l.from)){l.yt="";if(++soon>3)continue} // shows "Coming soon" until this time
-  const c=el('article','c'),v=el(l.yt?'button':'div',l.yt?'v':'v soon'),i=el('img');
-  i.src='img/'+l.id+'.jpg';i.alt='';i.width=800;i.height=450;i.loading='lazy';v.append(i);
-  if(l.yt){v.type='button';v.setAttribute('aria-label','Play: '+l.title);const p=el('span','p');p.innerHTML='<svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1l17 10L2 21z" fill="#111"/></svg>';v.append(p);
-    v.onclick=()=>{const b=el('div','v'),f=el('iframe');f.src='https://www.youtube-nocookie.com/embed/'+l.yt+'?autoplay=1&rel=0';f.title=l.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.append(f);v.replaceWith(b)};
-  }else v.append(el('span','w','Coming soon'));
-  const t=el('div','t');t.append(el('h3','',l.title),el('p','',l.topic+' · '+l.len));
-  if(l.formula){const f=el('div','f'),k=el('code'),b=el('button','','Copy');l.formula.split(/(?<=,)/).forEach((x,n)=>{if(n)k.append(el('wbr'));k.append(x)});b.type='button';b.setAttribute('aria-label','Copy formula: '+l.title);b.onclick=async()=>{try{await navigator.clipboard.writeText(l.formula);b.textContent='Copied'}catch(e){getSelection().selectAllChildren(k);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1600)};f.append(k,b);t.append(f)}
-  c.append(v,t);document.getElementById('g').append(c);
+// To add a lesson: add a line at the end, put its picture in img/ (named after "id"), paste the YouTube video code into "yt"
+// and set "course" to a topic id from the list above. Add "needs": "2021" if it won't work in Excel 2016.
+const LESSONS=[
+  {"id": "sum", "yt": "qqHrlOgt1zg", "title": "Add up a list", "topic": "SUM", "len": "1 min", "formula": "=SUM(B5:B10)", "course": "totals"},
+  {"id": "countif", "yt": "vXn7zpli0Ew", "title": "Count who hasn't paid", "topic": "COUNTIF", "len": "1 min", "formula": "=COUNTIF(B5:B11,\"No\")", "course": "decide"},
+  {"id": "vat", "yt": "6pKkSAUm1oc", "title": "Add 20% VAT to your prices", "topic": "One short formula", "len": "1 min", "formula": "=B5*1.2", "course": "prices"},
+  {"id": "average", "yt": "t6wHndpqJIo", "title": "Find your average month", "topic": "AVERAGE", "len": "1 min", "formula": "=AVERAGE(B5:B10)", "course": "totals"},
+  {"id": "today", "yt": "axNafkb-kAA", "title": "See how many days late a payment is", "topic": "TODAY", "len": "1 min", "formula": "=TODAY()-B5", "course": "dates"},
+  {"id": "if", "yt": "MEXp7dW461Q", "title": "Let Excel decide for you", "topic": "IF", "len": "1 min", "formula": "=IF(B5<10,\"Reorder\",\"OK\")", "course": "decide"},
+  {"id": "sumif", "yt": "SQz_OVMU6vU", "title": "Total just one type of cost", "topic": "SUMIF", "len": "1 min", "formula": "=SUMIF(A5:A11,\"Fuel\",B5:B11)", "course": "totals"},
+  {"id": "max", "yt": "64T1Y3yBMH4", "title": "Find your biggest bill", "topic": "MAX and MIN", "len": "1 min", "formula": "=MAX(B5:B10)", "course": "totals"},
+  {"id": "percent", "yt": "GCS2SWw-oVA", "title": "See which jobs pay you best", "topic": "Profit percentage", "len": "1 min", "formula": "=C5/B5", "course": "prices"},
+  {"id": "vlookup", "yt": "yNDCmWKYdFI", "title": "Find any price in a list", "topic": "VLOOKUP", "len": "1 min", "formula": "=VLOOKUP(D5,A5:B10,2,FALSE)", "course": "lookup"},
+  {"id": "overdue", "yt": "vNu_rNVghI8", "title": "Make overdue invoices turn red", "topic": "Conditional formatting", "len": "2 min", "formula": "=AND($D5<TODAY(),$E5=\"No\")", "course": "look"},
+  {"id": "formulas", "yt": "W_P2SbIBF5U", "title": "Five formulas in two minutes", "topic": "A quick recap", "len": "2 min", "formula": "", "course": "totals"},
+  {"id": "freeze", "yt": "-WrLTfn5yUE", "title": "Keep your headings in view", "topic": "Freeze the top row", "len": "1 min", "formula": "", "course": "first"},
+  {"id": "dropdown", "yt": "-P4s9LQ5Zq8", "title": "Make a drop-down list", "topic": "Data Validation", "len": "1 min", "formula": "", "course": "tidy"},
+  {"id": "sort", "yt": "abqmXqdIoM8", "title": "Put any list in order", "topic": "Sort A to Z", "len": "1 min", "formula": "", "course": "tidy"},
+  {"id": "filter", "yt": "DGHH3N73vb4", "title": "Show only who hasn't paid", "topic": "Filter", "len": "1 min", "formula": "", "course": "tidy"},
+  {"id": "chart", "yt": "N4AJt1xuMc0", "title": "Make your first chart", "topic": "Column chart", "len": "1 min", "formula": "", "course": "charts"},
+  {"id": "dups", "yt": "oNxEHoQzE6o", "title": "Remove repeated customers", "topic": "Remove Duplicates", "len": "1 min", "formula": "", "course": "tidy"},
+  {"id": "dollar", "yt": "FVTApospH-8", "title": "Stop your formula going wrong", "topic": "Dollar signs and F4", "len": "1 min", "formula": "=B5*$B$2", "course": "totals"},
+  {"id": "increase", "yt": "j2Xvl7jGfn4", "title": "See how much costs have gone up", "topic": "Percentage increase", "len": "1 min", "formula": "=(C5-B5)/B5", "course": "prices"},
+  {"id": "vatoff", "yt": "O3IvK6iGVcE", "title": "Take the VAT off a price", "topic": "One short formula", "len": "1 min", "formula": "=B5/1.2", "course": "prices"},
+  {"id": "names", "yt": "XB-4y5fxyIU", "title": "Join first and last names", "topic": "The & sign", "len": "1 min", "formula": "=A5&\" \"&B5", "course": "text"},
+  {"id": "split", "yt": "iHjfRwEwjFA", "title": "Split names into two columns", "topic": "Flash Fill", "len": "1 min", "formula": "", "course": "tidy"},
+  {"id": "pie", "yt": "vZeS3D0EBBw", "title": "Make a pie chart", "topic": "Pie chart", "len": "1 min", "formula": "", "course": "charts"},
+  {"id": "iferror", "yt": "x1-PhQAd6qI", "title": "Hide ugly errors", "topic": "IFERROR", "len": "1 min", "formula": "=IFERROR(B5/C5,\"No jobs\")", "course": "fix"},
+  {"id": "round", "yt": "8-Fo_jpH89k", "title": "Round to the nearest penny", "topic": "ROUND", "len": "1 min", "formula": "=ROUND(B5/C5,2)", "course": "totals"},
+  {"id": "counta", "yt": "SDoO1vvqBiY", "title": "Count how many are filled in", "topic": "COUNTA", "len": "1 min", "formula": "=COUNTA(B5:B11)", "course": "decide"},
+  {"id": "hashes", "yt": "mUZ4cgrXXZc", "title": "Fix ##### in your cells", "topic": "Column width", "len": "1 min", "formula": "", "course": "fix"},
+  {"id": "onepage", "yt": "EwSF_KsfMPM", "title": "Print it on one page", "topic": "Page Layout", "len": "1 min", "formula": "", "course": "print"},
+  {"id": "autofill", "yt": "2iO32qiUHn8", "title": "Fill in months and dates", "topic": "AutoFill", "len": "1 min", "formula": "", "course": "first"},
+  {"id": "replace", "yt": "yKrbhgIYF0g", "title": "Change a word everywhere", "topic": "Ctrl + H", "len": "1 min", "formula": "", "course": "tidy"},
+  {"id": "autosum", "yt": "1fMBwZnTELY", "title": "Add up with one shortcut", "topic": "Alt + =", "len": "1 min", "formula": "", "course": "totals"}
+];
+const PATH=["sum","autosum","average","vat","if","countif","sort","filter","chart","onepage"]; // the "Start here" lessons, in order
+const WORDS={delete:"remove",graph:"chart",graphs:"chart",dropdown:"drop-down",duplicate:"repeat",duplicates:"repeat",error:"fix",errors:"fix",tax:"vat",mean:"average",total:"add",percentage:"percent",percentages:"percent",colour:"colour",color:"colour",lock:"lock",print:"print",date:"date",lookup:"lookup"};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TRI='<i><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1l17 10L2 21z" fill="#111"/></svg></i>';
+let LIVE,BY,TOP;
+function load(list){
+  LIVE=list.filter(l=>(l.yt||l.plan)&&!(l.from&&Date.now()<Date.parse(l.from))); // "from" hides a lesson until that time
+  BY=Object.fromEntries(LIVE.map(l=>[l.id,l]));
+  TOP=COURSES.map(c=>({...c,ls:LIVE.filter(l=>l.course===c.id)}));
+  const other=LIVE.filter(l=>!COURSES.some(c=>c.id===l.course)); // a lesson with no course still shows up
+  if(other.length)TOP.push({id:'more',title:'More lessons',text:'More quick Excel lessons.',ls:other});
 }
+let seen;try{seen=new Set(JSON.parse(localStorage.getItem('academy-seen')||'[]'))}catch(e){seen=new Set()}
+const mark=(id,on)=>{on?seen.add(id):seen.delete(id);try{localStorage.setItem('academy-seen',JSON.stringify([...seen]))}catch(e){}};
+const many=n=>n+(n===1?' lesson':' lessons'),done=l=>seen.has(l.id)?' done':'';
+const pic=(l,p)=>`<span class="pic">${l.plan?esc(l.topic):`<img src="img/${l.id}.jpg" alt="" width="800" height="450" loading="lazy">`}${p?TRI:''}</span>`;
+const info=l=>esc(l.topic+' · '+l.len+(l.needs?' · Excel '+(l.needs==='365'?'365 only':l.needs+' or later'):''));
+const num=(l,n)=>`<span class="n">${seen.has(l.id)?'<span aria-label="Watched">✓</span>':n}</span>`;
+const row=(l,n)=>`<li><a class="row${done(l)}" href="#${l.id}">${n?num(l,n):''}${pic(l)}<span><b>${esc(l.title)}</b><small>${info(l)}</small></span></a></li>`;
+const live=()=>TOP.filter(c=>c.ls.length);
+const side=id=>`<div class="side" role="navigation" aria-label="Topics">${live().map(c=>`<a href="#topic-${c.id}"${c.id===id?' aria-current="page"':''}><span>${esc(c.title)}</span><span>${c.ls.length}</span></a>`).join('')}</div>`;
+const pick=id=>`<select class="pick" aria-label="Choose a topic">${live().map(c=>`<option value="${c.id}"${c.id===id?' selected':''}>${esc(c.title)} (${c.ls.length})</option>`).join('')}</select>`;
+function home(){
+  const p=PATH.map(i=>BY[i]).filter(Boolean),left=p.find(l=>!seen.has(l.id)),nx=left||p[0],got=p.filter(l=>seen.has(l.id)).length,soon=TOP.filter(c=>!c.ls.length);
+  return (nx?`<section><h2>New to Excel? Start here</h2><p class="lead">${got?`${got} of ${p.length} watched. `:''}${p.length} short lessons, in order. About ${p.length} minutes in all.</p><div class="start">
+  <a class="big" href="#${nx.id}">${pic(nx,1)}<strong>${!left?'All done. Watch again: ':got?'Carry on: ':'Lesson 1: '}${esc(nx.title)}</strong><small>${info(nx)}</small></a>
+  <ol class="path">${p.map((l,i)=>`<li><a class="${done(l)}" href="#${l.id}">${num(l,i+1)}<span>${esc(l.title)}</span><span>${esc(l.topic)}</span></a></li>`).join('')}</ol></div></section>`:'')
+  +`<section><h2>Choose a topic</h2><p class="lead">${many(LIVE.length)}, all free.</p><div class="tiles">${live().map(c=>`<a class="tile" href="#topic-${c.id}"><b>${esc(c.title)}</b><span>${esc(c.text)}</span><em>${many(c.ls.length)}</em></a>`).join('')}</div>${soon.length?`<p class="next">Coming next: ${soon.map(c=>esc(c.title)).join('; ')}.</p>`:''}</section>`
+  +`<section><h2>Just added</h2><ul class="rows two" style="margin-top:14px">${LIVE.slice(-6).reverse().map(l=>row(l)).join('')}</ul></section>`;
+}
+const course=c=>`<a class="back" href="#home">‹ All topics</a><div class="cols">${side(c.id)}<div>${pick(c.id)}<h2 tabindex="-1">${esc(c.title)}</h2><p class="lead">${esc(c.text)} ${many(c.ls.length)}.</p><ol class="rows">${c.ls.map((l,i)=>row(l,i+1)).join('')}</ol></div></div>`;
+function lesson(l){
+  const c=TOP.find(c=>c.ls.includes(l)),i=c.ls.indexOf(l),pv=c.ls[i-1],nx=c.ls[i+1];
+  return `<a class="back" href="#topic-${c.id}">‹ ${esc(c.title)}</a><div class="cols">${side(c.id)}<div class="lesson">
+  <div class="play"><button type="button" aria-label="Play: ${esc(l.title)}">${pic(l,1)}</button></div>
+  <h1 tabindex="-1">${esc(l.title)}</h1><p class="m">Lesson ${i+1} of ${c.ls.length} · ${info(l)}</p>
+  ${l.formula?`<div class="f"><code>${esc(l.formula).replace(/,/g,',<wbr>')}</code><button type="button" id="copy">Copy</button></div>`:''}
+  <div class="act">${nx?`<a class="go" href="#${nx.id}">Next: ${esc(nx.title)}</a>`:`<a class="go" href="#home">Choose another topic</a>`}${pv?`<a href="#${pv.id}">Previous</a>`:''}<button type="button" id="tick" aria-pressed="${seen.has(l.id)}">${seen.has(l.id)?'✓ Watched':'Mark as watched'}</button></div></div></div>`;
+}
+function wire(l){
+  const s=$('.pick');if(s)s.onchange=()=>location.hash='topic-'+s.value;
+  if(!l)return;
+  $('.play button').onclick=()=>{mark(l.id,true);tick();playVideo(l)};
+  const tick=()=>{const t=$('#tick'),y=seen.has(l.id);t.textContent=y?'✓ Watched':'Mark as watched';t.setAttribute('aria-pressed',y)};
+  $('#tick').onclick=()=>{mark(l.id,!seen.has(l.id));tick()};
+  const b=$('#copy');if(b)b.onclick=async()=>{try{await navigator.clipboard.writeText(l.formula);b.textContent='Copied'}catch(e){getSelection().selectAllChildren($('.f code'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1600)};
+}
+function playVideo(l){
+  const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+l.yt+'?autoplay=1&rel=0';f.title=l.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;$('.play').replaceChildren(f);
+}
+function show(moved){
+  const h=decodeURIComponent(location.hash.slice(1)),l=BY[h],c=TOP.find(c=>'topic-'+c.id===h&&c.ls.length),home_=!l&&!c;
+  $('.hero').hidden=!home_;$('#q').value='';$('#clear').hidden=true;
+  $('#view').innerHTML=l?lesson(l):c?course(c):home();wire(l);
+  document.title=(l?l.title+' | ':c?c.title+' | ':'')+'Excel Academy: free Excel lessons for beginners | Checkerz';
+  if(moved){scrollTo(0,0);const t=$('#view [tabindex="-1"]');if(t)t.focus({preventScroll:true})}
+}
+function search(){
+  const q=$('#q').value.trim().toLowerCase();$('#clear').hidden=!q;
+  if(!q){$('#view').innerHTML=home();return}
+  const skip=new Set(['a','an','the','to','in','on','of','my','how','do','i','excel','is','and']),raw=q.split(/\s+/),ws=raw.filter(w=>!skip.has(w)),use=ws.length?ws:raw;
+  const hit=LIVE.map(l=>{const c=TOP.find(c=>c.ls.includes(l)),t=l.title.toLowerCase(),a=[t,l.topic,l.formula||'',c.title,c.text].join(' ').toLowerCase();
+    let s=0;for(const w of use){const alt=WORDS[w];if(t.includes(w)||l.topic.toLowerCase().includes(w))s+=3;else if(a.includes(w)||(alt&&a.includes(alt)))s+=1;else return[0,l]}
+    return[s+(l.topic.toLowerCase()===q?5:0),l]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+  $('#view').innerHTML=`<section aria-live="polite"><h2>${hit.length?many(hit.length)+' found':'No lesson on that yet'}</h2>${hit.length?`<ul class="rows two">${hit.map(l=>row(l)).join('')}</ul>`:'<p class="lead">Try one plain word, such as total, date or chart, or clear the search to see every topic.</p>'}</section>`;
+}
+$('#q').oninput=search;$('.find').onsubmit=e=>{e.preventDefault();$('#q').blur()};
+$('#clear').onclick=()=>{$('#q').value='';search();$('#q').focus()};
+$('.try').onclick=e=>{if(e.target.tagName==='BUTTON'){$('#q').value=e.target.textContent;search()}};
+addEventListener('hashchange',()=>show(true));
+load(LESSONS);show();
 </script>
 </body>
 </html>
