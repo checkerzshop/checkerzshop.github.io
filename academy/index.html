@@ -65,7 +65,7 @@ const LESSONS=[
   {"id": "today", "yt": "axNafkb-kAA", "title": "See how many days late a payment is", "topic": "TODAY", "len": "1 min", "formula": "=TODAY()-B5"},
   {"id": "if", "yt": "MEXp7dW461Q", "title": "Let Excel decide for you", "topic": "IF", "len": "1 min", "formula": "=IF(B5<10,\"Reorder\",\"OK\")"},
   {"id": "sumif", "yt": "SQz_OVMU6vU", "title": "Total just one type of cost", "topic": "SUMIF", "len": "1 min", "formula": "=SUMIF(A5:A11,\"Fuel\",B5:B11)"},
-  {"id": "max", "yt": "64T1Y3yBMH4", "title": "Find your biggest bill", "topic": "MAX and MIN", "len": "1 min", "formula": "=MAX(B5:B10)"},
+  {"id": "max", "yt": "64T1Y3yBMH4", "from": "2026-12-23T14:05:00Z", "title": "Find your biggest bill", "topic": "MAX and MIN", "len": "1 min", "formula": "=MAX(B5:B10)"},
   {"id": "percent", "yt": "GCS2SWw-oVA", "title": "See which jobs pay you best", "topic": "Profit percentage", "len": "1 min", "formula": "=C5/B5"},
   {"id": "vlookup", "yt": "yNDCmWKYdFI", "title": "Find any price in a list", "topic": "VLOOKUP", "len": "1 min", "formula": "=VLOOKUP(D5,A5:B10,2,FALSE)"},
   {"id": "overdue", "yt": "vNu_rNVghI8", "title": "Make overdue invoices turn red", "topic": "Conditional formatting", "len": "2 min", "formula": "=AND($D5<TODAY(),$E5=\"No\")"},
@@ -73,6 +73,7 @@ const LESSONS=[
 ];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 for(const l of LESSONS){
+  if(l.from&&Date.now()<Date.parse(l.from))l.yt=""; // shows "Coming soon" until this time
   const c=el('article','c'),v=el(l.yt?'button':'div',l.yt?'v':'v soon'),i=el('img');
   i.src='img/'+l.id+'.jpg';i.alt='';i.width=800;i.height=450;i.loading='lazy';v.append(i);
   if(l.yt){v.type='button';v.setAttribute('aria-label','Play: '+l.title);const p=el('span','p');p.innerHTML='<svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1l17 10L2 21z" fill="#111"/></svg>';v.append(p);
