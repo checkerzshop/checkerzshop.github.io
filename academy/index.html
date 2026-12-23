@@ -69,11 +69,22 @@ const LESSONS=[
   {"id": "percent", "yt": "GCS2SWw-oVA", "title": "See which jobs pay you best", "topic": "Profit percentage", "len": "1 min", "formula": "=C5/B5"},
   {"id": "vlookup", "yt": "yNDCmWKYdFI", "title": "Find any price in a list", "topic": "VLOOKUP", "len": "1 min", "formula": "=VLOOKUP(D5,A5:B10,2,FALSE)"},
   {"id": "overdue", "yt": "vNu_rNVghI8", "title": "Make overdue invoices turn red", "topic": "Conditional formatting", "len": "2 min", "formula": "=AND($D5<TODAY(),$E5=\"No\")"},
-  {"id": "formulas", "yt": "W_P2SbIBF5U", "title": "Five formulas in two minutes", "topic": "A quick recap", "len": "2 min", "formula": ""}
+  {"id": "formulas", "yt": "W_P2SbIBF5U", "title": "Five formulas in two minutes", "topic": "A quick recap", "len": "2 min", "formula": ""},
+  {"id": "freeze", "yt": "-WrLTfn5yUE", "from": "2026-12-24T16:05:00Z", "title": "Keep your headings in view", "topic": "Freeze the top row", "len": "1 min", "formula": ""},
+  {"id": "dropdown", "yt": "-P4s9LQ5Zq8", "from": "2026-12-25T16:05:00Z", "title": "Make a drop-down list", "topic": "Data Validation", "len": "1 min", "formula": ""},
+  {"id": "sort", "yt": "abqmXqdIoM8", "from": "2026-12-26T16:05:00Z", "title": "Put any list in order", "topic": "Sort A to Z", "len": "1 min", "formula": ""},
+  {"id": "filter", "yt": "DGHH3N73vb4", "from": "2026-12-27T16:05:00Z", "title": "Show only who hasn't paid", "topic": "Filter", "len": "1 min", "formula": ""},
+  {"id": "chart", "yt": "N4AJt1xuMc0", "from": "2026-12-28T16:05:00Z", "title": "Make your first chart", "topic": "Column chart", "len": "1 min", "formula": ""},
+  {"id": "dups", "yt": "oNxEHoQzE6o", "from": "2026-12-29T16:05:00Z", "title": "Remove repeated customers", "topic": "Remove Duplicates", "len": "1 min", "formula": ""},
+  {"id": "dollar", "yt": "FVTApospH-8", "from": "2026-12-30T16:05:00Z", "title": "Stop your formula going wrong", "topic": "Dollar signs and F4", "len": "1 min", "formula": "=B5*$B$2"},
+  {"id": "increase", "yt": "j2Xvl7jGfn4", "from": "2026-12-31T16:05:00Z", "title": "See how much costs have gone up", "topic": "Percentage increase", "len": "1 min", "formula": "=(C5-B5)/B5"},
+  {"id": "vatoff", "yt": "O3IvK6iGVcE", "from": "2027-01-01T16:05:00Z", "title": "Take the VAT off a price", "topic": "One short formula", "len": "1 min", "formula": "=B5/1.2"},
+  {"id": "names", "yt": "XB-4y5fxyIU", "from": "2027-01-02T16:05:00Z", "title": "Join first and last names", "topic": "The & sign", "len": "1 min", "formula": "=A5&\" \"&B5"}
 ];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let soon=0;
 for(const l of LESSONS){
-  if(l.from&&Date.now()<Date.parse(l.from))l.yt=""; // shows "Coming soon" until this time
+  if(l.from&&Date.now()<Date.parse(l.from)){l.yt="";if(++soon>3)continue} // shows "Coming soon" until this time
   const c=el('article','c'),v=el(l.yt?'button':'div',l.yt?'v':'v soon'),i=el('img');
   i.src='img/'+l.id+'.jpg';i.alt='';i.width=800;i.height=450;i.loading='lazy';v.append(i);
   if(l.yt){v.type='button';v.setAttribute('aria-label','Play: '+l.title);const p=el('span','p');p.innerHTML='<svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1l17 10L2 21z" fill="#111"/></svg>';v.append(p);
