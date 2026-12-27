@@ -107,6 +107,7 @@ const COURSES=[
   {"id": "pivots", "title": "PivotTables and dashboards", "text": "Sum up hundreds of rows in seconds."},
   {"id": "fix", "title": "Fix a problem", "text": "Something gone wrong? Find the fix."},
   {"id": "print", "title": "Print, share and protect", "text": "Send it out looking right."},
+  {"id": "run", "title": "Run your business", "text": "Late payers, cash, VAT and tax. See what each one is worth."},
   {"id": "build", "title": "Build it yourself", "text": "Put it together in a real sheet."}
 ];
 // To add a lesson: add a line at the end, put its picture in img/ (named after "id"), paste the YouTube video code into "yt"
@@ -124,6 +125,11 @@ const LESSONS=[
   {"id": "vlookup", "yt": "yNDCmWKYdFI", "title": "Find any price in a list", "topic": "VLOOKUP", "len": "1 min", "formula": "=VLOOKUP(D5,A5:B10,2,FALSE)", "course": "lookup"},
   {"id": "overdue", "yt": "vNu_rNVghI8", "title": "Make overdue invoices turn red", "topic": "Conditional formatting", "len": "2 min", "formula": "=AND($D5<TODAY(),$E5=\"No\")", "course": "look"},
   {"id": "formulas", "yt": "W_P2SbIBF5U", "title": "Five formulas in two minutes", "topic": "A quick recap", "len": "2 min", "formula": "", "course": "totals"},
+  {"id": "beginhere", "yt": "YNYKiQz8erY", "title": "Find your way round Excel", "topic": "Start here", "len": "1 min", "formula": "", "course": "first"},
+  {"id": "firstlist", "yt": "cjWWIovYWhM", "title": "Make your first spreadsheet", "topic": "Your first list", "len": "1 min", "formula": "", "course": "first"},
+  {"id": "firstform", "yt": "BAB6WJ4wHe4", "title": "Write your first formula", "topic": "Add, take away, times, divide", "len": "1 min", "formula": "=B5*C5", "course": "first"},
+  {"id": "undo", "yt": "TKK2Elfd06w", "title": "Get back something you deleted", "topic": "Ctrl + Z", "len": "1 min", "formula": "", "course": "first"},
+  {"id": "savefile", "yt": "caN5tlIYkq0", "title": "Save a file and turn on AutoSave", "topic": "Ctrl + S", "len": "1 min", "formula": "", "course": "first"},
   {"id": "freeze", "yt": "-WrLTfn5yUE", "title": "Keep your headings in view", "topic": "Freeze the top row", "len": "1 min", "formula": "", "course": "first"},
   {"id": "dropdown", "yt": "-P4s9LQ5Zq8", "title": "Make a drop-down list", "topic": "Data Validation", "len": "1 min", "formula": "", "course": "tidy"},
   {"id": "sort", "yt": "abqmXqdIoM8", "title": "Put any list in order", "topic": "Sort A to Z", "len": "1 min", "formula": "", "course": "tidy"},
@@ -303,7 +309,22 @@ const LESSONS=[
   {"id": "category", "yt": "UhKJ_-m-vh8", "title": "Sort bank payments into categories", "topic": "IF and SEARCH", "len": "1 min", "formula": "=IF(ISNUMBER(SEARCH(\"garage\",A5)),\"Fuel\",\"Check\")", "course": "tidy"},
   {"id": "reconcile", "yt": "O5jMa3cKN4I", "title": "Check nothing is missing", "topic": "COUNT and SUM", "len": "1 min", "formula": "=COUNT(B5:B10)", "course": "tidy"},
   {"id": "jointwo", "yt": "J1_cBO09OTA", "title": "Join two lists safely", "topic": "Copy and paste", "len": "1 min", "formula": "", "course": "tidy"},
-  {"id": "folder", "yt": "sam_Vl5lYcg", "title": "Join a whole folder of files", "topic": "From Folder", "len": "1 min", "formula": "", "course": "tidy"}
+  {"id": "folder", "yt": "sam_Vl5lYcg", "title": "Join a whole folder of files", "topic": "From Folder", "len": "1 min", "formula": "", "course": "tidy"},
+  {"id": "prettypivot", "yt": "-q6iZsUCxjY", "title": "Make a pivot table look good", "topic": "Pivot table styles", "len": "1 min", "formula": "", "course": "pivots"},
+  {"id": "stocktrk", "yt": "m-FKdO7g5RY", "title": "Keep track of your stock", "topic": "Stock tracker", "len": "1 min", "formula": "=B5+C5-D5", "course": "build"},
+  {"id": "attend", "yt": "OUDANdBQL3I", "title": "Track who was in, and their pay", "topic": "COUNTIF", "len": "1 min", "formula": "=COUNTIF(B5:F5,\"P\")", "course": "build"},
+  {"id": "othersheet", "yt": "hLVfSFyf4uE", "title": "Pull a total from another sheet", "topic": "Linked sheets", "len": "1 min", "formula": "=January!B9", "course": "totals"},
+  {"id": "pastefix", "yt": "2mo7Owe05q8", "title": "Fix copy and paste", "topic": "Paste Special", "len": "1 min", "formula": "", "course": "fix"},
+  {"id": "searchbox", "yt": "zn2aT2v5OPY", "title": "Build a search bar", "topic": "FILTER and SEARCH", "len": "1 min", "formula": "=FILTER(A5:B12,ISNUMBER(SEARCH(D2,A5:A12)),\"None\")", "course": "lookup", "needs": "2021"},
+  {"id": "rota", "yt": "xicUYe2fMoo", "title": "Make a staff rota", "topic": "SUM and COUNT", "len": "1 min", "formula": "=SUM(B5:F5)", "course": "build"},
+  {"id": "bankcheck", "yt": "rV7sROGRdys", "title": "Check a supplier's bank details", "topic": "IF", "len": "1 min", "formula": "=IF(B5=C5,\"OK\",\"STOP\")", "course": "run"},
+  {"id": "baddebt", "yt": "BVor0Z1gspM", "title": "See what an unpaid bill really costs", "topic": "Divide by your profit", "len": "1 min", "formula": "=B5/B6", "course": "run"},
+  {"id": "runway", "yt": "anJ4g9AF9Lk", "title": "See how long your money would last", "topic": "Cash runway", "len": "1 min", "formula": "=B11/B9", "course": "run"},
+  {"id": "quietmonth", "yt": "W4BlZZt5EBU", "title": "Find your quietest month", "topic": "AVERAGE and colours", "len": "1 min", "formula": "=AVERAGE(B5:C5)", "course": "run"},
+  {"id": "offsick", "yt": "e_ixuvxIdnI", "title": "Make a handover sheet", "topic": "Ctrl + K", "len": "1 min", "formula": "", "course": "run"},
+  {"id": "vatlimit", "yt": "xOQi77-Azx4", "title": "See if you're near the VAT limit", "topic": "Rolling 12 months", "len": "1 min", "formula": "=SUM(B5:B16)", "course": "run"},
+  {"id": "latepayers", "yt": "n1X3fux5BZI", "title": "Find out who pays you late", "topic": "AVERAGEIF", "len": "1 min", "formula": "=AVERAGEIF($A$5:$A$12,D5,$B$5:$B$12)", "course": "run"},
+  {"id": "mtdqtr", "yt": "1YWpp8F4DzQ", "title": "Making Tax Digital totals", "topic": "SUMIFS", "len": "1 min", "formula": "=SUMIFS($B$5:$B$12,$A$5:$A$12,\"<=\"&D5)", "course": "run"}
 ];
 const PATH=["sum","autosum","average","vat","if","countif","sort","filter","chart","onepage"]; // the "Start here" lessons, in order
 const WORDS={delete:"remove",graph:"chart",graphs:"chart",dropdown:"drop-down",duplicate:"repeat",duplicates:"repeat",error:"fix",errors:"fix",tax:"vat",mean:"average",total:"add",percentage:"percent",percentages:"percent",colour:"colour",color:"colour",lock:"lock",print:"print",date:"date",lookup:"lookup"};
