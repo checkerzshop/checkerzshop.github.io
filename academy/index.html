@@ -263,7 +263,27 @@ const LESSONS=[
   {"id": "solver", "yt": "sKoQidLYG-M", "title": "Find the best mix of jobs", "topic": "Solver", "len": "2 min", "formula": "", "course": "build"},
   {"id": "scatter", "yt": "64ohe29w738", "title": "See if two things are linked", "topic": "Scatter plot", "len": "1 min", "formula": "", "course": "charts"},
   {"id": "histogram", "yt": "jr02-KdBIDM", "title": "See how your numbers spread", "topic": "Histogram", "len": "2 min", "formula": "", "course": "charts"},
-  {"id": "indirect", "yt": "BGT-GzLpGa4", "title": "Make one list depend on another", "topic": "INDIRECT", "len": "2 min", "formula": "", "course": "tidy"}
+  {"id": "indirect", "yt": "BGT-GzLpGa4", "title": "Make one list depend on another", "topic": "INDIRECT", "len": "2 min", "formula": "", "course": "tidy"},
+  {"id": "countblank", "yt": "R0o1rI2Q8l8", "title": "See what's still missing", "topic": "COUNTBLANK", "len": "1 min", "formula": "=COUNTBLANK(B5:B10)", "course": "decide"},
+  {"id": "minfn", "yt": "ZsYUfjPxCn8", "title": "Find the cheapest quote", "topic": "MIN", "len": "1 min", "formula": "=MIN(B5:B9)", "course": "totals"},
+  {"id": "maxifs", "yt": "urIX6qnFRVU", "title": "Find your biggest job of each type", "topic": "MAXIFS", "len": "2 min", "formula": "=MAXIFS(C5:C10,B5:B10,E5)", "course": "totals", "needs": "2019"},
+  {"id": "pcttotal", "yt": "5UKN2P292YQ", "title": "See where the money goes", "topic": "Percentage of a total", "len": "1 min", "formula": "=B5/$B$9", "course": "prices"},
+  {"id": "stdev", "yt": "xgTrWUmG_JM", "title": "See which shop is steadier", "topic": "STDEV.S", "len": "1 min", "formula": "=STDEV.S(B5:B9)", "course": "totals"},
+  {"id": "countdown", "yt": "ky9iTU-6Ros", "title": "Count down to a renewal", "topic": "TODAY", "len": "1 min", "formula": "=B5-TODAY()", "course": "dates"},
+  {"id": "edate", "yt": "BAYOcV_VFu8", "title": "Find when a contract ends", "topic": "EDATE", "len": "2 min", "formula": "=EDATE(B5,C5)", "course": "dates"},
+  {"id": "isoweek", "yt": "GnfqgwiSqYU", "title": "Turn a date into a week number", "topic": "ISOWEEKNUM", "len": "1 min", "formula": "=ISOWEEKNUM(B5)", "course": "dates"},
+  {"id": "hours24", "yt": "VH2rPFKSw4A", "title": "Add up hours past 24", "topic": "[h]:mm format", "len": "2 min", "formula": "", "course": "dates"},
+  {"id": "mround", "yt": "UUN4Ca50WEw", "title": "Round prices to the nearest 50p", "topic": "MROUND", "len": "1 min", "formula": "=MROUND(B5,0.5)", "course": "prices"},
+  {"id": "breakeven", "yt": "Lu1C0RSoJP4", "title": "See how many jobs cover your bills", "topic": "Break-even point", "len": "2 min", "formula": "=B5/(B6-B7)", "course": "prices"},
+  {"id": "weighted", "yt": "5lXsDh8X1ec", "title": "Find what each one really cost", "topic": "Weighted average", "len": "1 min", "formula": "=SUMPRODUCT(B5:B7,C5:C7)/SUM(B5:B7)", "course": "totals"},
+  {"id": "countuniq", "yt": "8oeivqbWgFo", "title": "Count each customer just once", "topic": "COUNTA and UNIQUE", "len": "1 min", "formula": "=COUNTA(UNIQUE(A5:A11))", "course": "decide", "needs": "2021"},
+  {"id": "div0", "yt": "577HZ4seNac", "title": "Fix the #DIV/0! error", "topic": "#DIV/0!", "len": "2 min", "formula": "=IF(C5=0,\"\",B5/C5)", "course": "fix"},
+  {"id": "nafix", "yt": "-r1FLj7r9n4", "title": "Fix the #N/A error", "topic": "#N/A", "len": "2 min", "formula": "", "course": "fix"},
+  {"id": "namefix", "yt": "jl1rPJlx_Jo", "title": "Fix the #NAME? error", "topic": "#NAME?", "len": "1 min", "formula": "", "course": "fix"},
+  {"id": "rownum", "yt": "z9Z4M57YBe4", "title": "Number rows that fix themselves", "topic": "ROW", "len": "1 min", "formula": "=ROW()-4", "course": "tidy"},
+  {"id": "hilirow", "yt": "DNgXfCoACrk", "title": "Colour the whole row", "topic": "Conditional Formatting", "len": "2 min", "formula": "=$C5=\"No\"", "course": "look"},
+  {"id": "newline", "yt": "JPllCJTlFxo", "title": "Start a new line in a cell", "topic": "Alt + Enter", "len": "1 min", "formula": "", "course": "text"},
+  {"id": "stacked", "yt": "9zthGJ_n5Ek", "title": "See what makes up your total", "topic": "Stacked column chart", "len": "2 min", "formula": "", "course": "charts"}
 ];
 const PATH=["sum","autosum","average","vat","if","countif","sort","filter","chart","onepage"]; // the "Start here" lessons, in order
 const WORDS={delete:"remove",graph:"chart",graphs:"chart",dropdown:"drop-down",duplicate:"repeat",duplicates:"repeat",error:"fix",errors:"fix",tax:"vat",mean:"average",total:"add",percentage:"percent",percentages:"percent",colour:"colour",color:"colour",lock:"lock",print:"print",date:"date",lookup:"lookup"};
