@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow Checkerz</title>
+<meta name="description" content="Follow Checkerz on YouTube, Instagram, TikTok and Facebook, all from one page.">
+<link rel="canonical" href="https://checkerzshop.github.io/follow/">
+<meta property="og:title" content="Follow Checkerz">
+<meta property="og:description" content="YouTube, Instagram, TikTok and Facebook, all from one page.">
+<meta property="og:image" content="https://checkerzshop.github.io/follow/qr-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--panel:#141416;--ink:#f4efe3;--mut:#b2ab9c;--gold:#d4af37;--gold2:#f3d98b;--line:rgba(212,175,55,.35)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#1d180b,#0a0a0b 70%) no-repeat #0a0a0b;color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif}
+main{max-width:460px;min-height:100vh;min-height:100svh;margin:0 auto;padding:22px 20px 20px;text-align:center;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;font:700 27px/1 "Cormorant Garamond",Georgia,serif;color:var(--gold2)}
+p{margin:0}
+h1{font:700 clamp(38px,11vw,48px)/1.03 "Cormorant Garamond",Georgia,serif;color:var(--gold2);margin:0 0 12px;text-wrap:balance}
+#say{min-height:3em;color:var(--ink);font-size:17px;text-wrap:balance}
+ol{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+ol button{width:100%;min-height:48px;padding:8px 0;border:0;border-top:4px solid #35311f;background:none;color:var(--mut);font:inherit;font-size:13px}
+ol button[aria-current]{border-color:var(--gold2);color:var(--ink);font-weight:600}
+ol button.done{border-color:var(--gold);color:var(--gold2)}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 0}
+.go{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:92px;margin-top:16px;padding:16px;border:0;border-radius:20px;background:linear-gradient(135deg,#f3d98b,#d4af37 60%,#c39a2b);color:#111;font:600 22px/1.2 Montserrat,system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 40px rgba(212,175,55,.22)}
+.go small{font-size:16px;font-weight:600}
+#go{min-height:34vh;min-height:34svh;font-size:32px;border-radius:32px}
+.go:active{transform:scale(.98)}
+#hint{margin-top:16px;color:var(--mut);font-size:15px}
+.quiet{align-self:center;margin-top:10px;min-height:48px;padding:10px 18px;border:0;background:none;color:var(--gold2);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#inapp{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:14px;text-align:left}
+#qr{width:min(64vw,250px);margin:22px auto 0;border-radius:14px;display:block;height:auto}
+.shop{padding:12px;color:var(--gold2);font-size:15px}
+.plain a{display:block;margin-top:12px;padding:18px;border:1px solid var(--line);border-radius:14px;color:var(--ink)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1:focus{outline:none}
+@media(prefers-reduced-motion:no-preference){.mid.in>*{animation:in .35s ease-out both}@keyframes in{from{opacity:0;transform:translateX(24px)}}}
+@media(max-height:620px){.mid{padding:8px 0}.go{min-height:72px;margin-top:14px}#go{min-height:30vh;font-size:28px}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d98b"/><stop offset=".55" stop-color="#d4af37"/><stop offset="1" stop-color="#a8781f"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="#0a0a0b" stroke="url(#g1)" stroke-width="2.5"/><circle cx="50" cy="50" r="40" fill="none" stroke="url(#g1)" stroke-width="1"/><path d="M66 33A22 22 0 1 0 66 67" fill="none" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/><rect x="63" y="45" width="10" height="10" transform="rotate(45 68 50)" fill="url(#g1)"/></svg>Checkerz</div>
+<div id="steps" hidden>
+<ol aria-label="The four Checkerz pages"></ol>
+</div>
+<div class="mid" id="mid">
+<h1 tabindex="-1" id="h">Follow Checkerz</h1>
+<p id="say">Free Excel tips and plain-English money news.</p>
+<div class="plain" id="plain">
+<a href="https://www.youtube.com/@checkerzshop?sub_confirmation=1">Subscribe on YouTube</a>
+<a href="https://www.instagram.com/checkerzshop/">Follow on Instagram</a>
+<a href="https://www.tiktok.com/@checkerzshop">Follow on TikTok</a>
+<a href="https://www.facebook.com/1523835227478354">Follow on Facebook</a>
+</div>
+<a class="go" id="go" hidden></a>
+<p id="hint" hidden></p>
+<img id="qr" src="qr.svg" width="250" height="250" alt="QR code that opens this page" hidden>
+<button class="go" id="share" type="button" hidden>Send this to a friend</button>
+<button class="quiet" id="skip" type="button" hidden></button>
+</div>
+<p id="inapp" hidden>If you're asked to log in, open this page in your normal browser: tap the menu (three dots) and choose “open in browser”.</p>
+<a class="shop" href="https://payhip.com/Checkerz">Visit the Checkerz shop</a>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const A=[
+ ['YouTube','Subscribe','Press Subscribe, then come back here.'],
+ ['Instagram','Follow','Press Follow, then come back here.'],
+ ['TikTok','Follow','Press Follow, then come back here.'],
+ ['Facebook','Follow','Press Follow, then come back here.']
+].map((a,i)=>({name:a[0],hint:a[2],url:$('plain').children[i].href}));
+const KEY='checkerz-follow';
+let s={at:0,done:[],out:false};
+try{s=Object.assign(s,JSON.parse(sessionStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const next=()=>{for(let k=1;k<=4;k++){const j=(s.at+k)%4;if(!s.done.includes(j)&&(j>s.at))return j}return 4};
+function show(focus){
+  const a=A[s.at],end=!a;
+  $('steps').hidden=false;$('plain').hidden=true;
+  $('steps').firstElementChild.innerHTML=A.map((x,i)=>`<li><button type="button" data-i="${i}" class="${s.done.includes(i)?'done':''}" ${i===s.at?'aria-current="step"':''}>${s.done.includes(i)?'\u2713 ':''}${x.name}</button></li>`).join('');
+  $('go').hidden=$('hint').hidden=$('skip').hidden=end;
+  $('qr').hidden=$('share').hidden=!end;
+  if(end){
+    $('h').textContent='Thank you!';
+    $('say').textContent=s.done.length===4?'That\u2019s all four. Know someone who fights with Excel? Let them scan this.':'Know someone who fights with Excel? Let them scan this.';
+    if(!navigator.share)$('share').hidden=true;
+  }else{
+    $('h').textContent=['Free Excel tips','Next one','Halfway there','Last one'][s.at];
+    $('say').textContent=s.at?'Same button, next app.':'One button. Keep tapping it to follow us everywhere.';
+    $('go').innerHTML=(s.at?'Keep going':'Follow Checkerz')+'<small>'+(s.at+1)+' of 4: '+a.name+'</small>';$('go').href=a.url;
+    $('hint').textContent=a.hint;
+    $('skip').textContent=s.at===3?'Skip and finish':'I don\u2019t use '+a.name+', skip it';
+  }
+  $('mid').classList.remove('in');void $('mid').offsetWidth;$('mid').classList.add('in');
+  if(focus)$('h').focus({preventScroll:true});
+}
+function back(){ if(!s.out||document.hidden)return; s.out=false; s.at=next(); save(); show(true); }
+$('go').addEventListener('click',()=>{if(!s.done.includes(s.at))s.done.push(s.at);s.out=true;save()});
+$('skip').addEventListener('click',()=>{s.out=false;s.at=next();save();show(true)});
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){s.at=+b.dataset.i;s.out=false;save();show(true)}});
+$('share').addEventListener('click',()=>navigator.share({title:'Checkerz',text:'Free Excel tips and plain-English money news',url:'https://checkerzshop.github.io/follow/'}).catch(()=>{}));
+document.addEventListener('visibilitychange',back);
+addEventListener('pageshow',back);
+if(/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent))$('inapp').hidden=false;
+show();back();
+</script>
+</body>
+</html>
