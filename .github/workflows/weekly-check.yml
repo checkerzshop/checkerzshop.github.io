@@ -1,0 +1,14 @@
+name: Weekly check
+# Looks for broken links, old news and prices that don't match. GitHub emails you if it finds something.
+on:
+  schedule:
+    - cron: '47 10 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check.py --web

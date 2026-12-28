@@ -1,0 +1,32 @@
+name: Build the made pages
+# Makes a page for each new lesson, the demo gallery, the fix of the day and the sitemap.
+on:
+  push:
+    branches: [main]
+    paths: ['academy/index.html', 'academy/sage-dashboard/index.html', 'index.html', 'this-or-that/index.html', 'data/**', 'tools/build.py']
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: build
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build.py
+      - name: Save any changes and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing to change"; exit 0; fi
+          git config user.name Checkerz
+          git config user.email checkerzshop@users.noreply.github.com
+          git commit -m "Update lesson pages and lists"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
