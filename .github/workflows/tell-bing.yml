@@ -1,0 +1,18 @@
+name: Tell Bing about the pages
+on:
+  push:
+    branches: [main]
+    paths: ['sitemap.xml', 'tools/tell_bing.py']
+  schedule:
+    - cron: '12 11 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sleep 150
+        if: github.event_name == 'push'
+      - run: python3 tools/tell_bing.py
