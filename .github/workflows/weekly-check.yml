@@ -1,5 +1,5 @@
 name: Weekly check
-# Looks for broken links, old news and prices that don't match. GitHub emails you if it finds something.
+# Looks for broken links, old news and demo page prices that don't match the price list. GitHub emails you if it finds something.
 on:
   schedule:
     - cron: '47 10 * * 1'

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Weekly health check. Looks for broken links, old news, and prices that don't match data/products.json.
+"""Weekly health check. Looks for broken links, old news, and demo page prices that don't match data/products.json.
 
 python3 tools/check.py          checks the files only
-python3 tools/check.py --web    also checks the shop pages and news links
+python3 tools/check.py --web    also checks the news links
 """
 import concurrent.futures, datetime, glob, html, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 
@@ -54,19 +54,14 @@ if '--web' in sys.argv:
         except Exception as e:
             return 0, str(e)
 
-    jobs = {f'https://payhip.com/b/{p["payhip"]}': p for p in products}
-    jobs.update({n['url']: None for n in news['items']})
-    jobs['https://payhip.com/Checkerz'] = 'shop'
+    # Payhip refuses automatic visits, so shop pages and shop prices still need a look by eye.
+    jobs = [n['url'] for n in news['items']]
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        for (url, p), (status, text) in zip(jobs.items(), pool.map(get, jobs)):
+        for url, (status, text) in zip(jobs, pool.map(get, jobs)):
             if status in (404, 410):
                 problems.append(f'Page is gone: {url}')
             elif status != 200:
                 unsure.append(f'{url} (answer {status})')
-            elif isinstance(p, dict) and p['price'] and f'{p["price"]:.2f}' not in text:
-                problems.append(f'Shop price is not £{p["price"]:.2f}: {url}')
-            elif p == 'shop' and 'content-section-oWVRMJO4WA' not in text:
-                problems.append('The email sign-up section has moved on the shop page. Update SIGNUP in tools/build.py')
 
 for u in unsure:
     print('Could not check:', u)
