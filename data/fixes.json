@@ -1,0 +1,6 @@
+{
+  "note": "The fix of the day moves on by itself through the rotation. To choose the fix for one day, add a line to pinned, for example \"2027-01-04\": \"hashes\".",
+  "start": "2026-12-28",
+  "pinned": {},
+  "rotation": ["hashes", "nodates", "dups", "overdue", "leadzero", "onepage", "vlookup", "sortmix", "textnum", "split", "protview", "vat", "div0", "freeze", "recover", "nafix", "dropdown", "pennyout", "manualcalc", "datefix", "savepdf", "showform", "hours", "longnum", "trim", "duedate", "scrolllock", "compare", "ptitles", "circular", "proper", "delblank", "nightshift", "referr", "undo", "filter", "valueerr", "vatoff", "hours24", "namefix", "protect", "newline", "bankcsv", "iferror", "autosum", "triangles", "table", "keepzeros", "searchbox", "password", "pastefix", "topthree", "spill", "margin", "workdays", "strippound", "hilirow", "blanks", "xlookup", "shortcuts"]
+}

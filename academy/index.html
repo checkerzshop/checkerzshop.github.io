@@ -74,8 +74,14 @@ ol.path,ol.rows,ul.rows{list-style:none;margin:0;padding:0}
 @media(max-width:520px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:14px}.tile span{display:none}.tile b{font-size:15px;margin-bottom:8px}.view{padding-top:22px}.path span:last-child{display:none}}
 .soc{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin:26px 0 0;font-size:15px}.soc span{color:var(--mut)}.soc a{display:inline-flex;align-items:center;min-height:44px}.soc+.fine{margin-top:8px}
 </style>
+<!--cz:head--><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Checkerz"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Excel Academy: free Excel lessons for beginners | Checkerz"><meta property="og:description" content="Free, calm Excel video lessons in plain English. One formula at a time, with everyday small business examples."><meta property="og:url" content="https://checkerzshop.github.io/academy/">
+<meta property="og:image" content="https://checkerzshop.github.io/assets/og/academy.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script><!--/cz:head-->
 </head>
 <body>
+<!--cz:menu--><div class="cz-menu" role="navigation" aria-label="Checkerz pages"><div><a href="/">Money Pulse</a><a href="/academy/" aria-current=page>Excel Academy</a><a href="/fix/">Fix of the day</a><a href="/this-or-that/">This or That</a><a href="/demo/">Live demos</a><a href="https://payhip.com/b/yDiG2">Free Checker</a><a href="https://payhip.com/Checkerz">Shop</a></div></div><!--/cz:menu-->
 <nav><div class="wrap">
   <a class="brand" href="./" aria-label="Checkerz Excel Academy"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d98b"/><stop offset=".55" stop-color="#d4af37"/><stop offset="1" stop-color="#a8781f"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="#0a0a0b" stroke="url(#g1)" stroke-width="2.5"/><circle cx="50" cy="50" r="40" fill="none" stroke="url(#g1)" stroke-width="1"/><path d="M66 33A22 22 0 1 0 66 67" fill="none" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/><rect x="63" y="45" width="10" height="10" transform="rotate(45 68 50)" fill="url(#g1)"/></svg><b>Checkerz</b><span>Excel Academy</span></a>
   <a class="mp first" href="../">Money Pulse</a>
@@ -88,7 +94,8 @@ ol.path,ol.rows,ul.rows{list-style:none;margin:0;padding:0}
 <main class="wrap">
   <div class="view" id="view"></div>
   <section class="sell"><div><h2>Rather have it done for you?</h2><p>Our ready-made workbooks do the sums. You just type in your numbers.</p><p>Need your own spreadsheet changed, or one built from scratch? Tell us what you need and we'll quote before we start. <a class="cust" href="https://payhip.com/Checkerz/contact">Ask about Checkerz Custom</a></p></div><a class="btn" href="https://payhip.com/Checkerz">See the toolkits</a></section>
-  <p class="soc"><span>Follow Checkerz</span><a href="https://youtube.com/@checkerzshop">YouTube</a><a href="https://instagram.com/checkerzshop/">Instagram</a><a href="https://tiktok.com/@checkerzshop">TikTok</a><a href="https://facebook.com/checkerzshop">Facebook</a></p>
+  <!--cz:offer--><aside class="cz-offer" aria-label="Free from Checkerz"><div><b>Free: Pay Yourself &amp; Making Tax Digital Checker</b><p>Two quick answers in Excel: how to pay yourself, and whether Making Tax Digital affects you.</p><a href="https://payhip.com/b/yDiG2">Get it free</a></div><div><b>Tax dates and new tools, by email</b><p>Leave your email in the shop and we'll send the odd reminder. You can stop at any time.</p><a href="https://payhip.com/Checkerz#content-section-oWVRMJO4WA">Join the list</a></div></aside><!--/cz:offer-->
+<p class="soc"><span>Follow Checkerz</span><a href="https://youtube.com/@checkerzshop">YouTube</a><a href="https://instagram.com/checkerzshop/">Instagram</a><a href="https://tiktok.com/@checkerzshop">TikTok</a><a href="https://facebook.com/checkerzshop">Facebook</a></p>
   <p class="fine">Shown in Microsoft 365. Most lessons also work in Excel 2016 and later; any that need a newer version say so. All names and figures in the lessons are made-up examples. Emma's voice is AI-generated. Microsoft and Excel are trademarks of Microsoft. Checkerz isn't connected with Microsoft.</p>
 </main>
 <script>
@@ -110,6 +117,7 @@ const COURSES=[
   {"id": "run", "title": "Run your business", "text": "Late payers, cash, VAT and tax. See what each one is worth."},
   {"id": "build", "title": "Build it yourself", "text": "Put it together in a real sheet."}
 ];
+// Each lesson also gets its own page, made by tools/build.py. Put its written steps in data/lesson-notes.txt.
 // To add a lesson: add a line at the end, put its picture in img/ (named after "id"), paste the YouTube video code into "yt"
 // and set "course" to a topic id from the list above. Add "needs": "2021" if it won't work in Excel 2016.
 const LESSONS=[
@@ -353,7 +361,7 @@ function home(){
   return (nx?`<section><h2>New to Excel? Start here</h2><p class="lead">${got?`${got} of ${p.length} watched. `:''}${p.length} short lessons, in order. About ${p.length} minutes in all.</p><div class="start">
   <a class="big" href="#${nx.id}">${pic(nx,1)}<strong>${!left?'All done. Watch again: ':got?'Carry on: ':'Lesson 1: '}${esc(nx.title)}</strong><small>${info(nx)}</small></a>
   <ol class="path">${p.map((l,i)=>`<li><a class="${done(l)}" href="#${l.id}">${num(l,i+1)}<span>${esc(l.title)}</span><span>${esc(l.topic)}</span></a></li>`).join('')}</ol></div></section>`:'')
-  +`<section><h2>Choose a topic</h2><p class="lead">${many(LIVE.length)}, all free.</p><div class="tiles">${live().map(c=>`<a class="tile" href="#topic-${c.id}"><b>${esc(c.title)}</b><span>${esc(c.text)}</span><em>${many(c.ls.length)}</em></a>`).join('')}</div>${soon.length?`<p class="next">Coming next: ${soon.map(c=>esc(c.title)).join('; ')}.</p>`:''}</section>`
+  +`<section><h2>Choose a topic</h2><p class="lead">${many(LIVE.length)}, all free. <a href="all/">See every lesson in one list</a></p><div class="tiles">${live().map(c=>`<a class="tile" href="#topic-${c.id}"><b>${esc(c.title)}</b><span>${esc(c.text)}</span><em>${many(c.ls.length)}</em></a>`).join('')}</div>${soon.length?`<p class="next">Coming next: ${soon.map(c=>esc(c.title)).join('; ')}.</p>`:''}</section>`
   +`<section><h2>Just added</h2><ul class="rows two" style="margin-top:14px">${LIVE.slice(-6).reverse().map(l=>row(l)).join('')}</ul></section>`;
 }
 const course=c=>`<a class="back" href="#home">‹ All topics</a><div class="cols">${side(c.id)}<div>${pick(c.id)}<h2 tabindex="-1">${esc(c.title)}</h2><p class="lead">${esc(c.text)} ${many(c.ls.length)}.</p><ol class="rows">${c.ls.map((l,i)=>row(l,i+1)).join('')}</ol></div></div>`;
@@ -363,7 +371,7 @@ function lesson(l){
   <div class="play"><button type="button" aria-label="Play: ${esc(l.title)}">${pic(l,1)}</button></div>
   <h1 tabindex="-1">${esc(l.title)}</h1><p class="m">Lesson ${i+1} of ${c.ls.length} · ${info(l)}</p>
   ${l.formula?`<div class="f"><code>${esc(l.formula).replace(/,/g,',<wbr>')}</code><button type="button" id="copy">Copy</button></div>`:''}
-  <div class="act">${nx?`<a class="go" href="#${nx.id}">Next: ${esc(nx.title)}</a>`:`<a class="go" href="#home">Choose another topic</a>`}${pv?`<a href="#${pv.id}">Previous</a>`:''}<button type="button" id="tick" aria-pressed="${seen.has(l.id)}">${seen.has(l.id)?'✓ Watched':'Mark as watched'}</button></div></div></div>`;
+  <div class="act">${nx?`<a class="go" href="#${nx.id}">Next: ${esc(nx.title)}</a>`:`<a class="go" href="#home">Choose another topic</a>`}<a href="${l.id}/">Read the steps</a>${pv?`<a href="#${pv.id}">Previous</a>`:''}<button type="button" id="tick" aria-pressed="${seen.has(l.id)}">${seen.has(l.id)?'✓ Watched':'Mark as watched'}</button></div></div></div>`;
 }
 function wire(l){
   const s=$('.pick');if(s)s.onchange=()=>location.hash='topic-'+s.value;
