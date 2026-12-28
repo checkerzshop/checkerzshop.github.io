@@ -1,7 +1,7 @@
 // Shared by every public Checkerz page.
 (() => {
-  // Visitor counting is OFF until this has a GoatCounter site code in it, for example 'checkerz'.
-  const COUNTER = '';
+  // Visitor counting: the GoatCounter site code. No cookies. Empty it to turn counting off.
+  const COUNTER = 'checkerz';
   const area = location.pathname.split('/').filter(Boolean)[0] || 'money-pulse';
   const page = location.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'money-pulse';
 
@@ -26,6 +26,10 @@
     s.src = 'https://gc.zgo.at/count.js';
     s.dataset.goatcounter = 'https://' + COUNTER + '.goatcounter.com/count';
     document.head.append(s);
+    const n = document.createElement('p');
+    n.style.cssText = 'margin:0;padding:0 16px 24px;text-align:center;font:400 12px/1.5 Montserrat,system-ui,sans-serif;color:#b2ab9c';
+    n.innerHTML = 'We count visits with GoatCounter, without cookies, to see which pages help. <a href="https://www.goatcounter.com/help/privacy" style="color:#f3d98b">How it works</a>';
+    document.body.append(n);
   }
 
   // Lesson pages: play button, copy button, and the same "watched" list the Academy uses.
