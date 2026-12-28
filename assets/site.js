@@ -50,6 +50,16 @@
     }; };
     wire();
   }
+  // On lesson pages the player is already there, so a click into it counts as watched.
+  const watch = document.querySelector('.play[data-watch]');
+  if (watch) addEventListener('blur', () => setTimeout(() => {
+    if (document.activeElement !== watch.querySelector('iframe')) return;
+    try {
+      const seen = new Set(JSON.parse(localStorage.getItem('academy-seen') || '[]'));
+      seen.add(watch.dataset.watch);
+      localStorage.setItem('academy-seen', JSON.stringify([...seen]));
+    } catch (e) {}
+  }));
   const copy = document.getElementById('copy');
   if (copy) copy.onclick = async () => {
     const code = document.querySelector('.fx code');

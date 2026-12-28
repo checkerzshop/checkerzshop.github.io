@@ -7,6 +7,7 @@ It also runs by itself on GitHub whenever a list below changes.
 Made from:                         Makes:
   academy/index.html (LESSONS)       academy/<lesson>/index.html, academy/all/index.html
   data/lesson-notes.txt              the written steps on each lesson page
+  data/videos.json                   each video's upload time and length in seconds, for Google
   data/products.json                 demo/index.html
   data/fixes.json                    fix/index.html
   everything                         sitemap.xml, robots.txt, 404.html
@@ -110,6 +111,7 @@ for line in read('data/lesson-notes.txt').splitlines():
     if line and not line.startswith('#'):
         k, answer, steps, tip = line.split(' § ')
         NOTES[k] = (answer, steps.split(' // '), tip)
+VIDEOS = json.loads(read('data/videos.json'))
 code = lambda s: re.sub(r'`([^`]+)`', r'<code>\1</code>', esc(s))
 VAGUE = {'One short formula', 'A quick recap', 'Start here', 'Your first list', 'Dates that fill themselves in', 'Error checking', 'Linked sheets'}
 
@@ -130,6 +132,10 @@ def steps_html(k):
 
 def formula_html(l):
     return f'<h2>The formula</h2><div class="fx"><code>{esc(l["formula"])}</code><button type="button" id="copy">Copy</button></div>' if l.get('formula') else ''
+
+
+def embed(l):
+    return f'<div class="play" data-watch="{esc(l["id"])}"><iframe src="https://www.youtube-nocookie.com/embed/{esc(l["yt"])}?rel=0" title="{esc(l["title"])}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
 
 
 def player(l, depth='../img/'):
@@ -158,6 +164,9 @@ for c in COURSES:
                 {'@type': 'ListItem', 'position': 2, 'name': 'All lessons', 'item': SITE + '/academy/all/'},
                 {'@type': 'ListItem', 'position': 3, 'name': l['title'], 'item': SITE + url}]},
             {'@type': 'LearningResource', 'name': heading(l), 'description': plain, 'url': SITE + url, 'image': f'{SITE}/academy/img/{k}.jpg', 'inLanguage': 'en-GB', 'isAccessibleForFree': True, 'learningResourceType': 'Lesson', 'provider': {'@type': 'Organization', 'name': 'Checkerz', 'url': SITE + '/'}}]}
+        if k in VIDEOS:
+            when, secs = VIDEOS[k]
+            ld['@graph'].append({'@type': 'VideoObject', 'name': heading(l), 'description': plain, 'thumbnailUrl': [f'{SITE}/academy/img/{k}.jpg'], 'uploadDate': when, 'duration': f'PT{secs // 60}M{secs % 60}S', 'embedUrl': f'https://www.youtube-nocookie.com/embed/{l["yt"]}', 'url': SITE + url, 'inLanguage': 'en-GB'})
         head = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c') + '</script>\n'
         h = HELP.get(c['id'])
         done = f'<p>Rather have it ready-made? The <a href="https://payhip.com/b/{h[1]}">{h[0]}</a> does the sums for you.</p>' if h else ''
@@ -166,7 +175,7 @@ for c in COURSES:
         body = f'''<p class="crumb"><a href="../">Excel Academy</a> › <a href="../#topic-{c["id"]}">{esc(c["title"])}</a></p>
 <article class="les"><h1>{esc(heading(l))}</h1>
 <p class="lead">{code(answer)}</p>
-{player(l)}
+{embed(l)}
 <p class="meta">{esc(l["topic"])} · {esc(l["len"])} video · free{esc(needs(l))}</p>
 {formula_html(l)}
 {'<h2>Step by step</h2>' + st + tip if n else ''}
@@ -294,5 +303,8 @@ for path, url, image, offer in hand:
         s = put(s, 'offer', OFFER, offer)
     write(path, s)
 print(f'{len(LESSONS)} lessons, {len(PRODUCTS)} demos, {len(order)} fixes.')
+late = [l['id'] for l in LESSONS if l['id'] not in VIDEOS]
+if late:
+    print('No video details yet for:', ', '.join(late), '(add upload time and seconds to data/videos.json)')
 if missing:
     print('No written steps yet for:', ', '.join(missing), '(add a line to data/lesson-notes.txt)')
