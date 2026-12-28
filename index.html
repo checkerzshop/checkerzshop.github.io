@@ -289,7 +289,7 @@ footer{border-top:1px solid var(--line);background:radial-gradient(600px 240px a
     <a class="cta" href="#" data-shop>Visit Checkerz</a>
   </div>
   <div class="soc" id="social"></div>
-  <p class="fine">Updated 21 December 2026. This is general information, not financial or tax advice. Sources: GOV.UK, HMRC, Ofgem, ONS, Acas, RAC, Bank of England and reported government announcements; each change links to its source.</p>
+  <p class="fine">Updated 28 December 2026. This is general information, not financial or tax advice. Sources: GOV.UK, HMRC, Ofgem, ONS, Acas, RAC, Bank of England and reported government announcements; each change links to its source.</p>
 </div></footer>
 
 <script>
@@ -309,9 +309,10 @@ const WHO = [['all', 'Everyone'], ['emp', 'Employee'], ['self', 'Self-employed']
 
 const CHANGES = [
   { d: '2027-01-01', t: 'Energy price cap up 26%', who: ['all'], hit: '+£443 a year, typical home', tone: 'bad', what: 'A typical yearly bill for gas and electricity goes up from £1,723 to £2,166. If you are on a fixed deal, your prices stay the same until it ends.', act: 'Send a meter reading on 31 December.', src: 'https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027', sn: 'Ofgem' },
+  { d: '2027-01-01', t: 'Bus fares in England capped at £2', who: ['all'], hit: 'Up to £1 less for each single trip', tone: 'good', what: 'A single bus ticket will cost no more than £2 on buses taking part in England, outside London, for all of 2027. The limit was £3.', act: 'Check with your bus company that your route is taking part.', src: 'https://www.gov.uk/government/speeches/2-bus-fares-from-january-2027', sn: 'GOV.UK' },
   { d: '2027-01-04', t: '£100 off energy costs for council tax bands A to D', who: ['all'], hit: '£100 back, for up to 20 million homes', tone: 'good', what: 'A single payment on 4 January for homes in England in council tax bands A to D. It is called the Household Energy Payment. If you pay council tax by direct debit, you should get it automatically in most cases.', act: 'Not on direct debit? Give your council your bank details by 1 March.', src: 'https://www.gov.uk/government/publications/household-energy-payment-2027-guidance-for-billing-authorities/household-energy-payment-2027-guidance-for-billing-authorities', sn: 'GOV.UK' },
   { d: '2027-01-01', t: 'Unfair dismissal after 6 months, not 2 years', who: ['emp', 'boss'], hit: 'No upper limit on compensation', tone: '', what: 'If you are sacked unfairly, you can make a claim once you have been in the job for six months.', act: 'Employers: check your contracts, and review new staff well before six months.', src: 'https://www.acas.org.uk/dismissals/law-changes', sn: 'Acas' },
-  { d: '2027-01-01', t: 'Winter Fuel Payment taken back through your tax code', who: ['pens'], hit: 'About £30 a month more tax', tone: 'bad', what: 'If your income is over £35,000, HMRC may start taking the payment back from your pension or wages from January, by changing your tax code. For a while, it may take back two years at once.', act: 'Check your new tax code. You can opt out of the 2027/28 payment from 21 December on GOV.UK.', src: 'https://www.att.org.uk/technical/news/hmrc-brings-forward-collection-winter-fuel-payments-through-paye-codes', sn: 'ATT' },
+  { d: '2027-01-01', t: 'Winter Fuel Payment taken back through your tax code', who: ['pens'], hit: 'About £30 a month more tax', tone: 'bad', what: 'If your income is over £35,000, HMRC may start taking the payment back from your pension or wages from January, by changing your tax code. For a while, it may take back two years at once.', act: 'Check your new tax code. You can now opt out of the 2027/28 payment on GOV.UK.', src: 'https://www.att.org.uk/technical/news/hmrc-brings-forward-collection-winter-fuel-payments-through-paye-codes', sn: 'ATT' },
   { d: '2027-01-31', t: 'Tax return (Self Assessment) deadline', who: ['self', 'land'], hit: '£100 penalty if late', tone: 'bad', what: 'This tax return also decides if you must join Making Tax Digital in April. You must if your income from self-employment and rent, before costs, is over £30,000.', act: 'Send your return early, and add up your self-employed sales and rent before costs.', src: 'https://www.icaew.com/technical/tax/making-tax-digital/mtd-guidance/mtd-it-faqs', sn: 'ICAEW', plug: ['ri2cN'] },
   { d: '2027-02-01', t: 'Tax on alcohol goes up', who: ['all'], hit: 'Goes up with inflation (RPI)', tone: 'bad', what: 'The tax on alcoholic drinks (alcohol duty) goes up across the UK from 1 February.', act: 'Pubs and shops: check your prices still leave you enough profit.', src: 'https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar', sn: 'GOV.UK' },
   { d: '2027-04-01', t: 'Minimum wage goes up to £13.21 an hour', who: ['emp', 'boss'], hit: '+£910 a year full-time', tone: 'good', what: 'This is the National Living Wage, up 3.9%. If you are 18 to 20 the minimum is £11.27, and for apprentices it is £8.31.', act: 'Employers: plan for the higher pay, plus the extra National Insurance and pension payments.', src: 'https://www.gov.uk/government/news/lpc-recommendations-take-the-national-living-wage-to-1321', sn: 'GOV.UK', plug: ['kXUji'] },
@@ -332,12 +333,12 @@ const CHANGES = [
 ];
 
 const NEWS = [
+  { d: '26 Dec · Tax', h: 'HMRC phone lines close on New Year\'s Day, but online services stay open', u: 'https://britbrief.co.uk/business/finance/hmrc-helpline-closures-over-new-year-before-tax-deadline.html' },
+  { d: '26 Dec · Shops', h: 'Boxing Day starts steadily, with 6% more visits to shopping centres', u: 'https://www.itv.com/news/2026-12-26/boxing-day-sales-off-to-steady-start-as-spending-expected-to-fall-this-year' },
+  { d: '23 Dec · Business', h: 'Businesses feel more confident, and more of them plan to hire', u: 'https://www.globalbankingandfinance.com/uk-business-confidence-strengthens-ahead-2027-survey-shows/' },
+  { d: '22 Dec · Economy', h: 'The economy grew 0.6% over the summer, but spare income stood still', u: 'https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/quarterlynationalaccounts/julytoseptember2026' },
   { d: '21 Dec · Pensioners', h: 'You can now choose not to get the 2027/28 Winter Fuel Payment', u: 'https://www.gov.uk/winter-fuel-payment/opt-out-of-winter-fuel-payment' },
-  { d: '18 Dec · Shops', h: 'Shops sold 0.3% more in November, and 2.7% more than a year ago', u: 'https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026' },
-  { d: '17 Dec · Rates', h: 'Bank of England keeps its rate at 4%, by 5 votes to 4', u: 'https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026' },
-  { d: '17 Dec · High street', h: 'Poundland rescued in last-minute deal, saving thousands of jobs', u: 'https://ca.finance.yahoo.com/news/poundland-saved-last-minute-rescue-075603797.html' },
-  { d: '16 Dec · Prices', h: 'Prices are still rising by 3.6% a year, and food is now up 1.5%', u: 'https://moneyfactscompare.co.uk/news/money/uk-inflation-november-2026/' },
-  { d: '16 Dec · Households', h: 'Plan for every home to pay a £150 media licence from 2028, in place of the TV licence', u: 'https://aljazeera.com/economy/2026/12/17/bbc-to-be-funded-by-all-uk-households-under-reduced-tv-licence-fee' }
+  { d: '17 Dec · Rates', h: 'Bank of England keeps its rate at 4%, by 5 votes to 4', u: 'https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026' }
 ];
 
 let pick = new Set(['all']);
@@ -379,7 +380,7 @@ const bars = (id, rows, opt = {}) => {
 bars('cSqueeze', [['May', 2.8, 3.4], ['Jun', 2.6, 3.5], ['Jul', 2.9, 3.6], ['Aug', 3.1, 3.7], ['Sep', 3.5, 3.6], ['Oct', 3.6, 3.4]].map(([l, c, p]) => ({ l, v: [c, p], e: c + ' / ' + p, c: ['', 'alt'] })), { max: 4.2 });
 bars('cEnergy', [['Jan 26', 1758], ['Apr 26', 1641], ['Jul 26', 1663], ['Oct 26', 1723], ['Jan 27', 2166]].map(([l, x], i, a) => ({ l, v: [x], e: gbp(x), c: [i === a.length - 1 ? 'hot' : ''] })), { max: 2300 });
 bars('cFood', [['May', 2.8, 2.2], ['Jul', 2.9, 1.3], ['Sep', 3.5, 1.3], ['Oct', 3.6, 0.9], ['Nov', 3.6, 1.5]].map(([l, a, f]) => ({ l, v: [a, f], e: a + ' / ' + f, c: ['', 'alt'] })), { max: 4.2 });
-bars('cPetrol', [['Dec 25', 135.4], ['Oct 26', 174.9], ['Now', 149.4]].map(([l, x], i) => ({ l, v: [x], e: x.toFixed(1) + 'p', c: [i === 1 ? 'hot' : ''] })), { max: 190 });
+bars('cPetrol', [['Dec 25', 135.4], ['Oct 26', 174.9], ['14 Dec', 149.4]].map(([l, x], i) => ({ l, v: [x], e: x.toFixed(1) + 'p', c: [i === 1 ? 'hot' : ''] })), { max: 190 });
 bars('cWage', [['2021', 8.91], ['2023', 10.42], ['2025', 12.21], ['2026', 12.71], ['2027', 13.21]].map(([l, x], i, a) => ({ l, v: [x], e: '£' + x.toFixed(2), c: [i === a.length - 1 ? '' : 'dim'] })), { max: 14 });
 bars('cPension', [['24/25', 11502], ['25/26', 11973], ['26/27', 12548], ['27/28', 13036]].map(([l, x]) => ({ l, v: [x], e: gbp(x), c: [x > 12570 ? 'hot' : ''] })), { max: 14000, line: 12570 });
 bars('cRate', [['Feb 26', 3.75], ['Jul 26', 3.75], ['Sep 26', 3.75], ['Nov 26', 4.00], ['Dec 26', 4.00]].map(([l, x], i, a) => ({ l, v: [x], e: x.toFixed(2) + '%', c: [i === a.length - 1 ? 'hot' : 'dim'] })), { max: 4.6 });
