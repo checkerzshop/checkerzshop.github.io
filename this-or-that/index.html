@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>This or That: claim by the mile or your actual car costs? | Checkerz</title>
-<meta name="description" content="Self-employed and use your own car? Pick one, enter your figures and see which takes more off your taxable profit in 2026/27: 55p a mile or your actual car costs.">
+<title>This or That: quick UK money and tax decisions | Checkerz</title>
+<meta name="description" content="Two options, one pick. Car costs, side hustles, lodgers and Child Benefit: choose one, enter your own figures and see which leaves you better off in 2026/27.">
 <link rel="canonical" href="https://checkerzshop.github.io/this-or-that/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -62,8 +62,11 @@ header p{margin:12px auto 0;color:var(--mut);max-width:58ch}
 .sell{margin-top:18px;padding:26px;display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between;border-color:var(--gold)}
 .sell h2{font-size:clamp(26px,3.4vw,36px)}
 .sell p{margin:8px 0 0;color:var(--mut);max-width:56ch}
+.count{margin:0 auto 10px!important;font-size:13px;font-weight:600;color:var(--gold2)!important}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.acts .btn{flex:1 1 180px;margin:0}
 .fine{font-size:12px;color:var(--mut);margin:24px 0 0}
-@media(max-width:700px){.work{grid-template-columns:1fr}.pick{gap:10px}.side{min-height:236px;padding:16px}.or{top:48px}.out{order:-1}.brand span{display:none}.sell .btn{width:100%}}
+@media(max-width:700px){.work{grid-template-columns:1fr}.pick{gap:10px}.side{min-height:270px;padding:16px}.or{top:48px}.out{order:-1}.brand span{display:none}.sell .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -79,92 +82,208 @@ header p{margin:12px auto 0;color:var(--mut);max-width:58ch}
 
 <main class="wrap">
   <header>
-    <h1>Claim by the mile, or claim your actual car costs?</h1>
-    <p>You're self-employed and drive your own car for work. There are two ways to count the cost, so you pay less tax. You can only use one. Which would you pick?</p>
+    <p class="count" id="count"></p>
+    <h1 id="q" tabindex="-1" style="outline:0">Claim by the mile, or claim your actual car costs?</h1>
+    <p id="intro">You're self-employed and drive your own car for work. There are two ways to count the cost, so you pay less tax. You can only use one. Which would you pick?</p>
   </header>
 
   <div class="pick">
-    <button class="side" type="button" data-s="m" aria-pressed="false"><b>Mileage rate</b><span>55p for each work mile, then 25p a mile after 10,000</span></button>
-    <button class="side" type="button" data-s="r" aria-pressed="false"><b>Actual car costs</b><span>The work share of your fuel, insurance, repairs, road tax and the car itself</span></button>
+    <button class="side" type="button" data-s="a" aria-pressed="false"><b>Mileage rate</b><span>55p for each work mile, then 25p a mile after 10,000</span></button>
+    <button class="side" type="button" data-s="b" aria-pressed="false"><b>Actual car costs</b><span>The work share of your fuel, insurance, repairs, road tax and the car itself</span></button>
     <div class="or" aria-hidden="true">or</div>
   </div>
 
   <div class="work" id="work" hidden>
     <div class="f box">
       <h2>Now try your own figures</h2>
-      <div class="two">
-        <div><label for="bm">Miles you drive for work in a year</label><input id="bm" type="number" inputmode="numeric" min="0" value="9000"></div>
-        <div><label for="tm">All the miles you drive in a year</label><input id="tm" type="number" inputmode="numeric" min="0" value="12000"></div>
-      </div>
-      <label for="rc">What you spend on fuel, insurance, repairs and road tax in a year (£)</label><input id="rc" type="number" inputmode="decimal" min="0" value="3600">
-      <label for="cv">What you paid for the car, if you haven't claimed for it before (£)</label><input id="cv" type="number" inputmode="decimal" min="0" value="12000">
-      <label for="ct">CO2 the car gives out per km (it's in your V5C log book)</label><select id="ct"><option value="0.06">Over 50g (most petrol, diesel)</option><option value="0.14">50g or less, or used electric</option></select>
-      <label for="tx">The top rate of income tax you pay</label><select id="tx"><option value="0.26">20% (basic rate)</option><option value="0.42">40% (higher rate)</option></select>
+      <div id="fields"></div>
       <p class="err" id="err" role="alert" hidden></p>
     </div>
     <div class="out box" id="out">
       <div aria-live="polite"><p class="call" id="call"></p><p class="win" id="win"></p><p id="save"></p></div>
-      <div class="bars"><div style="display:block"><div><span>Mileage rate</span><span id="vm"></span></div><i id="im"></i></div><div style="display:block"><div><span>Actual car costs</span><span id="vr"></span></div><i class="b" id="ir"></i></div></div>
-      <button class="btn ghost" type="button" id="share">Ask a friend to pick</button>
+      <div class="bars"><div style="display:block"><div><span id="na"></span><span id="vm"></span></div><i id="im"></i></div><div style="display:block"><div><span id="nb"></span><span id="vr"></span></div><i class="b" id="ir"></i></div></div>
+      <div class="acts"><button class="btn" type="button" id="next"></button><button class="btn ghost" type="button" id="share">Ask a friend to pick</button></div>
     </div>
   </div>
 
   <section class="note box" id="note" hidden>
     <h2>Before you choose</h2>
-    <ul>
-      <li>If you start with the mileage rate, you have to stick with it for as long as you use that car for work.</li>
-      <li>If you've already claimed tax relief on the price of the car (called capital allowances), you can't use the mileage rate for it.</li>
-      <li>This is for people who work for themselves, alone or in a partnership with other people. It isn't for limited companies. It covers the 2026/27 tax year, and the first year you claim for the car.</li>
-      <li>Don't use this for vans or brand new electric cars. You may be able to claim more for those in the first year.</li>
-    </ul>
+    <ul id="notes"></ul>
   </section>
 
   <section class="sell box">
-    <div><h2>One decision down. 49 to go.</h2><p>Salary or dividends? Sole trader or limited? Register for VAT or not? The This or That workbook works out all 50 using your own numbers, and shows which could save you the most.</p><p id="soon" hidden>On sale from 1 January 2027.</p></div>
+    <div><h2 id="left">Your first of 50 decisions.</h2><p>Salary or dividends? Sole trader or limited? Register for VAT or not? The This or That workbook works out all 50 using your own numbers, and shows which could save you the most.</p><p id="soon" hidden>On sale from 1 January 2027.</p></div>
     <a class="btn" href="https://payhip.com/b/e1R0s" target="_blank" rel="noopener">See the workbook, £29.99</a>
   </section>
 
-  <p class="fine">This is an estimate, not tax advice. The tax saving uses the income tax rates for England, Wales and Northern Ireland (Scotland's are different), plus the National Insurance self-employed people pay on their profits (Class 4). It assumes the whole difference is taxed at the one rate you chose. Checked 21 December 2026 against GOV.UK: <a href="https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles" target="_blank" rel="noopener">mileage rates</a>, <a href="https://www.gov.uk/work-out-capital-allowances/rates-and-pools" target="_blank" rel="noopener">claiming for the price of a car</a>, <a href="https://www.gov.uk/self-employed-national-insurance-rates" target="_blank" rel="noopener">National Insurance</a>.</p>
+  <p class="fine" id="fine"></p>
 </main>
 
 <script>
 {
 const $ = (i) => document.getElementById(i);
 const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
-let side = '';
-const num = (i) => Math.max(0, +$(i).value || 0);
+const G = 'https://www.gov.uk/';
+const link = (u, t) => `<a href="${G}${u}" target="_blank" rel="noopener">${t}</a>`;
+const TAX = ['tx', 'The top rate of income tax you pay', [['0.2', '20% (basic rate)'], ['0.4', '40% (higher rate)']]];
+const calls = (d, w, side, good, bad) => !d ? 'There is no difference.' : w === side ? good : bad;
+
+// One decision per entry, shown one at a time. calc(v, side) returns a and b (the bars) plus the wording, or err.
+const D = [
+{ id: 'car', q: 'Claim by the mile, or claim your actual car costs?',
+  intro: "You're self-employed and drive your own car for work. There are two ways to count the cost, so you pay less tax. You can only use one. Which would you pick?",
+  a: ['Mileage rate', '55p for each work mile, then 25p a mile after 10,000'],
+  b: ['Actual car costs', 'The work share of your fuel, insurance, repairs, road tax and the car itself'],
+  fields: [['bm', 'Miles you drive for work in a year', 9000], ['tm', 'All the miles you drive in a year', 12000],
+    ['rc', 'What you spend on fuel, insurance, repairs and road tax in a year (£)', 3600],
+    ['cv', "What you paid for the car, if you haven't claimed for it before (£)", 12000],
+    ['ct', "CO2 the car gives out per km (it's in your V5C log book)", [['0.06', 'Over 50g (most petrol, diesel)'], ['0.14', '50g or less, or used electric']]],
+    ['tx', 'The top rate of income tax you pay', [['0.26', '20% (basic rate)'], ['0.42', '40% (higher rate)']]]],
+  calc(v, side) {
+    if (!v.tm || v.bm > v.tm) return { err: "Your work miles can't be more than all the miles you drive. Please check both numbers." };
+    const a = Math.min(v.bm, 10000) * .55 + Math.max(v.bm - 10000, 0) * .25, b = (v.rc + v.cv * v.ct) * v.bm / v.tm;
+    const d = Math.abs(Math.round(a) - Math.round(b)), w = a >= b ? 'a' : 'b';
+    return { a, b, call: calls(d, w, side, 'Good call. You picked the bigger claim.', 'Not this time. The other one gives you more.'),
+      win: !d ? "It's a draw" : (w === 'a' ? 'Mileage rate wins by ' : 'Actual costs win by ') + gbp(d),
+      save: !d ? 'You can claim the same amount either way.' : "That's how much more you could claim in the year. It could cut your tax and National Insurance by about " + gbp(d * v.tx) + '.' };
+  },
+  notes: ['If you start with the mileage rate, you have to stick with it for as long as you use that car for work.',
+    "If you've already claimed tax relief on the price of the car (called capital allowances), you can't use the mileage rate for it.",
+    "This is for people who work for themselves, alone or in a partnership with other people. It isn't for limited companies. It covers the 2026/27 tax year, and the first year you claim for the car.",
+    "Don't use this for vans or brand new electric cars. You may be able to claim more for those in the first year."],
+  fine: "The tax saving uses the income tax rates for England, Wales and Northern Ireland (Scotland's are different), plus the National Insurance self-employed people pay on their profits (Class 4). It assumes the whole difference is taxed at the one rate you chose. Checked 21 December 2026 against GOV.UK: " + link('simpler-income-tax-simplified-expenses/vehicles', 'mileage rates') + ', ' + link('work-out-capital-allowances/rates-and-pools', 'claiming for the price of a car') + ', ' + link('self-employed-national-insurance-rates', 'National Insurance') + '.',
+  share: 'Self-employed and drive for work: would you claim by the mile, or claim your actual car costs? Pick one:' },
+
+{ id: 'side-hustle', q: 'Take the £1,000 allowance, or claim your real costs?',
+  intro: "You make some money on the side: selling online, baking, gardening, tutoring. You can knock a flat £1,000 off what you took, or knock off what you really spent. You can't do both. Which would you pick?",
+  a: ['£1,000 allowance', 'A flat amount off your sales, with no costs to add up'],
+  b: ['Your real costs', 'Materials, postage, selling fees and anything else you spent to do the work'],
+  fields: [['inc', 'What customers paid you in the tax year, before any costs (£)', 4000], ['cost', 'What you spent to do the work (£)', 650], TAX],
+  calc(v, side) {
+    if (v.inc <= 1000 && v.cost <= v.inc) return { a: v.inc, b: v.cost, call: 'Easy one.', win: 'No tax to pay on it', save: "You took £1,000 or less, so the allowance covers it all. You don't usually need to tell HMRC about it." };
+    const a = Math.min(1000, v.inc), b = v.cost;
+    if (b > v.inc) return { a, b, call: 'Your costs came to more than your sales.', win: 'Look at claiming real costs', save: 'You made a loss of ' + gbp(b - v.inc) + '. You may be able to use it to cut tax elsewhere, but only if you claim your real costs and send a tax return.' };
+    const d = Math.abs(Math.round(a) - Math.round(b)), w = a >= b ? 'a' : 'b';
+    return { a, b, call: calls(d, w, side, 'Good call. You picked the bigger amount off.', 'Not this time. The other one takes more off.'),
+      win: !d ? "It's a draw" : (w === 'a' ? 'The allowance wins by ' : 'Real costs win by ') + gbp(d),
+      save: !d ? 'You pay tax on the same amount either way.' : "That's how much less you'd pay tax on. It could cut your income tax by about " + gbp(d * v.tx) + '.' };
+  },
+  notes: ['The allowance is planned to go up to £3,000 from 6 April 2027. That is not law yet, so this uses £1,000, the amount for 2026/27.',
+    'If you took more than £1,000 in the tax year, you need to register for Self Assessment, whichever one you pick.',
+    'You can choose again each year, so keep a note of what you spend.',
+    "You can't use the allowance on money from your own company, a partnership you're in, or your employer (or your husband's, wife's or civil partner's employer)."],
+  fine: "It uses the income tax rates for England, Wales and Northern Ireland (Scotland's are different) and assumes the whole difference is taxed at the one rate you chose. If your total self-employed profit is over £12,570, you could save some National Insurance too, which isn't counted here. Checked 28 December 2026 against GOV.UK: " + link('guidance/tax-free-allowances-on-property-and-trading-income', 'the £1,000 allowance') + ', ' + link('government/publications/income-tax-increasing-the-trading-allowance/increasing-the-trading-allowance', 'the planned rise to £3,000') + ', ' + link('income-tax-rates', 'income tax rates') + '.',
+  share: 'Got a side hustle? Would you take the flat £1,000 allowance, or claim what you really spent? Pick one:' },
+
+{ id: 'lodger', q: 'Got a lodger: £7,500 tax-free, or claim your costs?',
+  intro: 'You rent out a furnished room in the home you live in. The first £7,500 can be tax-free, or you can pay tax on the rent after taking off your costs. Which would you pick?',
+  a: ['£7,500 tax-free', 'The Rent a Room Scheme. You pay tax only on rent above £7,500, with no costs taken off'],
+  b: ['Claim your costs', 'You pay tax on the rent left after the lodger\'s share of your bills and repairs'],
+  fields: [['rent', 'Rent you get in a year, with anything they pay for meals or bills (£)', 9600], ['cost', "The lodger's share of your costs in a year (£)", 2400],
+    ['lim', 'Does anyone else get a share of the rent?', [['7500', "No, it's all mine"], ['3750', 'Yes, we share it (enter your share)']]], TAX],
+  calc(v, side) {
+    const cap = gbp(v.lim), ta = Math.max(0, v.rent - v.lim), tb = Math.max(0, v.rent - v.cost), a = v.rent - ta, b = Math.min(v.cost, v.rent);
+    if (v.cost > v.rent) return { a, b: v.cost, call: 'Your costs came to more than the rent.', win: 'Look at claiming your costs', save: 'You made a loss of ' + gbp(v.cost - v.rent) + ". You can only carry it forward to use against later rent if you claim your costs instead of using the scheme." };
+    if (!ta) return { a, b, call: side === 'a' ? 'Good call.' : 'No need this time.', win: 'No tax to pay on the rent', save: 'Your rent is within the ' + cap + " limit, so the scheme covers all of it automatically. You don't need to do anything." };
+    const d = Math.abs(Math.round(ta) - Math.round(tb)), w = ta <= tb ? 'a' : 'b';
+    return { a, b, call: calls(d, w, side, 'Good call. You picked the bigger amount off.', 'Not this time. The other one takes more off.'),
+      win: !d ? "It's a draw" : (w === 'a' ? cap + ' tax-free wins by ' : 'Claiming costs wins by ') + gbp(d),
+      save: !d ? 'You pay tax on the same amount either way.' : "That's how much less rent you'd pay tax on. It could cut your income tax by about " + gbp(d * v.tx) + ' a year.' };
+  },
+  notes: ['If your rent is over the limit, you need to send a tax return and say on it that you want to use the scheme.',
+    "It has to be a furnished room in your main home. It doesn't cover a home that's been split into separate flats.",
+    'You can use the scheme if you rent your home too, but check your lease allows a lodger.',
+    'If you have a mortgage, check with your lender and your insurer first.'],
+  fine: "It uses the 2026/27 income tax rates for England, Wales and Northern Ireland (Scotland's are different) and assumes the whole difference is taxed at the one rate you chose. Checked 28 December 2026 against GOV.UK: " + link('rent-room-in-your-home/the-rent-a-room-scheme', 'Rent a Room Scheme') + ', ' + link('government/publications/rent-a-room-for-traders-hs223-self-assessment-helpsheet', 'Rent a Room helpsheet') + ', ' + link('income-tax-rates', 'income tax rates') + '.',
+  share: 'Got a lodger, or thinking about it? Would you take £7,500 tax-free, or claim your costs? Pick one:' },
+
+{ id: 'child-benefit', q: 'Earn over £60,000 with children: cash now, or pension?',
+  intro: 'Once one parent earns over £60,000, you start paying Child Benefit back. Money you put in a pension brings that income down again. Would you take the cash, or use the pension?',
+  a: ['Take the cash', 'Pay the tax, pay some Child Benefit back, and spend what is left'],
+  b: ['Put it in a pension', 'Pay in enough to get back to £60,000, and keep all your Child Benefit'],
+  names: ['Cash you could spend now', 'Money in your pension'],
+  fields: [['inc', "The higher earner's yearly income before tax, after any work pension payments (£)", 66000], ['kids', 'Children you get Child Benefit for', [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']], '2']],
+  calc(v) {
+    if (v.inc > 100000) return { err: 'This one works for income up to £100,000. Above that, other tax rules change the answer.' };
+    const over = v.inc - 60000;
+    if (over <= 0) return { a: 0, b: 0, call: 'Nothing to decide.', win: 'You keep all of it', save: "You only start paying Child Benefit back when one of you earns over £60,000." };
+    const cb = (27.05 + 17.9 * (v.kids - 1)) * 52, back = Math.floor(cb * Math.min(100, Math.floor(over / 200)) / 100), a = over * .6 - back;
+    return { a, b: over, call: "There's no wrong answer here. This is the trade.",
+      win: gbp(a) + ' now, or ' + gbp(over) + ' in your pension',
+      save: 'Take the cash and tax takes ' + gbp(over * .4) + ' of that ' + gbp(over) + (back ? ', plus about ' + gbp(back) + ' of Child Benefit to pay back.' : '.') + ' Put it in a pension and you keep both, but the money is locked away until later in life.' };
+  },
+  notes: ["You can't usually touch pension money until you're 55, going up to 57 from 6 April 2028. You normally pay income tax on some of it when you take it out.",
+    'If you pay into your own pension, the provider adds 20% tax relief. You claim the other 20% back from HMRC.',
+    'If you both earn over £60,000, the one with the higher income pays the charge.',
+    'If you stopped your Child Benefit payments because of the charge, you can ask for them to start again.'],
+  fine: "It assumes a full year of Child Benefit at the 2026/27 rates, income taxed at 40% (England, Wales and Northern Ireland; Scotland's rates are different), and that you pay into the pension yourself. National Insurance is the same either way, so it's left out. Checked 28 December 2026 against GOV.UK: " + link('child-benefit-tax-charge', 'the Child Benefit charge') + ', ' + link('child-benefit/what-youll-get', 'Child Benefit rates') + ', ' + link('tax-on-your-private-pension/pension-tax-relief', 'pension tax relief') + '.',
+  share: 'Earning over £60,000 with children? Would you take the cash, or put it in your pension and keep your Child Benefit? Pick one:' }
+];
+
+const url = 'https://checkerzshop.github.io/this-or-that/';
+const words = ['Your first of 50 decisions.', 'One decision down.', 'Two decisions down.', 'Three decisions down.', 'Four decisions down.'];
+const sides = [...document.querySelectorAll('.side')];
+const smooth = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
+const done = new Set();
+let cur, side;
+
 function run() {
-  const bm = num('bm'), tm = num('tm'), bad = !tm || bm > tm;
-  $('err').hidden = !bad;
-  $('err').textContent = bad ? "Your work miles can't be more than all the miles you drive. Please check both numbers." : '';
-  $('out').style.opacity = bad ? .35 : 1;
-  if (bad) return;
-  const m = Math.min(bm, 10000) * .55 + Math.max(bm - 10000, 0) * .25;
-  const r = (num('rc') + num('cv') * +$('ct').value) * bm / tm;
-  const d = Math.abs(Math.round(m) - Math.round(r)), w = m >= r ? 'm' : 'r', top = Math.max(m, r, 1);
-  $('call').textContent = !d ? 'There is no difference.' : w === side ? 'Good call. You picked the bigger claim.' : 'Not this time. The other one gives you more.';
-  $('win').textContent = !d ? "It's a draw" : (w === 'm' ? 'Mileage rate wins by ' : 'Actual costs win by ') + gbp(d);
-  $('save').textContent = !d ? 'You can claim the same amount either way.' : "That's how much more you could claim in the year. It could cut your tax and National Insurance by about " + gbp(d * +$('tx').value) + '.';
-  $('vm').textContent = gbp(m); $('vr').textContent = gbp(r);
-  $('im').style.width = m / top * 100 + '%'; $('ir').style.width = r / top * 100 + '%';
+  const t = D[cur], v = {};
+  t.fields.forEach(([k]) => v[k] = Math.max(0, +$('f-' + k).value || 0));
+  const r = t.calc(v, side);
+  $('err').hidden = !r.err;
+  $('err').textContent = r.err || '';
+  $('out').style.opacity = r.err ? .35 : 1;
+  if (r.err) return;
+  const top = Math.max(r.a, r.b, 1);
+  $('call').textContent = r.call; $('win').textContent = r.win; $('save').textContent = r.save;
+  $('vm').textContent = gbp(r.a); $('vr').textContent = gbp(r.b);
+  $('im').style.width = r.a / top * 100 + '%'; $('ir').style.width = r.b / top * 100 + '%';
 }
-document.querySelectorAll('.side').forEach((b) => b.onclick = () => {
+function show(i) {
+  cur = i; side = '';
+  const t = D[i];
+  $('q').textContent = t.q; $('intro').textContent = t.intro;
+  [t.a, t.b].forEach(([h, p], n) => { sides[n].querySelector('b').textContent = h; sides[n].querySelector('span').textContent = p; sides[n].setAttribute('aria-pressed', false); });
+  [$('na').textContent, $('nb').textContent] = t.names || [t.a[0], t.b[0]];
+  $('fields').innerHTML = t.fields.map(([k, label, d, pick]) => `<label for="f-${k}">${label}</label>` + (Array.isArray(d)
+    ? `<select id="f-${k}">${d.map(([x, n]) => `<option value="${x}"${x === pick ? ' selected' : ''}>${n}</option>`).join('')}</select>`
+    : `<input id="f-${k}" type="number" inputmode="decimal" min="0" value="${d}">`)).join('');
+  $('notes').innerHTML = t.notes.map((n) => `<li>${n}</li>`).join('');
+  $('fine').innerHTML = 'This is an estimate, not tax advice. ' + t.fine;
+  $('share').textContent = 'Ask a friend to pick';
+  $('count').textContent = `Decision ${Math.min(done.size + 1, D.length)} of ${D.length}`;
+  $('work').hidden = $('note').hidden = true;
+}
+const nextUp = () => { for (let n = 1; n < D.length; n++) { const i = (cur + n) % D.length; if (!done.has(i)) return i; } return -1; };
+
+sides.forEach((b) => b.onclick = () => {
   const first = !side;
   side = b.dataset.s;
-  document.querySelectorAll('.side').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  sides.forEach((x) => x.setAttribute('aria-pressed', x === b));
+  done.add(cur);
+  $('left').textContent = words[done.size] + ` ${50 - done.size} to go.`;
+  $('next').hidden = nextUp() < 0;
+  $('next').textContent = 'Try another one';
   $('work').hidden = $('note').hidden = false;
   run();
-  if (first) $('work').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  if (first) $('work').scrollIntoView({ block: 'nearest', behavior: smooth });
 });
-['bm', 'tm', 'rc', 'cv', 'ct', 'tx'].forEach((i) => $(i).addEventListener('input', run));
+$('fields').addEventListener('input', run);
+$('next').onclick = () => { show(nextUp()); $('q').focus({ preventScroll: true }); scrollTo({ top: 0, behavior: smooth }); };
 $('share').onclick = async () => {
-  const text = 'Self-employed and drive for work: would you claim by the mile, or claim your actual car costs? Pick one:', url = 'https://checkerzshop.github.io/this-or-that/';
+  const text = D[cur].share, link = url + '?d=' + D[cur].id;
   try {
-    if (navigator.share) return await navigator.share({ text, url });
-    await navigator.clipboard.writeText(text + ' ' + url); $('share').textContent = 'Link copied';
+    if (navigator.share) return await navigator.share({ text, url: link });
+    await navigator.clipboard.writeText(text + ' ' + link); $('share').textContent = 'Link copied';
   } catch (e) { if (e.name !== 'AbortError') $('share').textContent = 'Copy the address at the top instead'; }
 };
 $('soon').hidden = new Date() >= new Date('2027-01-01T00:00:00Z');
+
+// A different decision opens the page each day. A shared link opens its own.
+const asked = D.findIndex((t) => t.id === new URLSearchParams(location.search).get('d'));
+const day = Math.floor((Date.now() - Date.UTC(2026, 11, 27)) / 864e5);
+show(asked >= 0 ? asked : ((day % D.length) + D.length) % D.length);
 }
 </script>
 </body>
