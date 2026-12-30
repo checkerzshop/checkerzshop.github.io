@@ -405,6 +405,16 @@ $('#clear').onclick=()=>{$('#q').value='';search();$('#q').focus()};
 $('.try').onclick=e=>{if(e.target.tagName==='BUTTON'){$('#q').value=e.target.textContent;search()}};
 addEventListener('hashchange',()=>show(true));
 load(LESSONS);show();
+// Shown inside the Payhip shop: hide this page's own menus, open other pages in the full window, and tell the shop how tall to make the frame.
+if(self!==top){
+  const st=document.createElement('style');
+  st.textContent='.cz-menu,body>nav,.sell,.cz-offer,.soc{display:none!important}html,body{min-height:0!important;height:auto!important}body{display:flow-root}';
+  document.head.append(st);
+  const tell=m=>parent.postMessage({czAcademy:1,...m},'*'),size=()=>tell({h:Math.ceil(document.body.getBoundingClientRect().height)});
+  new ResizeObserver(size).observe(document.body);addEventListener('load',size);size();
+  addEventListener('hashchange',()=>tell({up:1}));
+  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&!a.getAttribute('href').startsWith('#'))a.target='_top'},true);
+}
 </script>
 </body>
 </html>
