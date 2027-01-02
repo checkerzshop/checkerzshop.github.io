@@ -10,11 +10,15 @@ Made from:                         Makes:
   data/videos.json                   each video's upload time and length in seconds, for Google
   data/products.json                 demo/index.html
   data/fixes.json                    fix/index.html
+  tools/calcs.py                     calculators/index.html and a page for each calculator
   everything                         sitemap.xml, robots.txt, 404.html
 It also puts the shared menu, previews and offer panels into the hand-made pages, between cz: markers.
 Don't edit the made pages by hand. Change the list, then run this.
 """
 import datetime, html, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from calcs import CALCS
 
 SITE = 'https://checkerzshop.github.io'   # change this one line if the site gets its own address
 SHOP = 'https://shop.checkerz.co.uk'
@@ -33,7 +37,7 @@ def write(path, text):
         print('wrote', path)
 
 
-MENU = [('/', 'Money Pulse'), ('/academy/', 'Excel Academy'), ('/fix/', 'Fix of the day'), ('/this-or-that/', 'This or That'),
+MENU = [('/', 'Money Pulse'), ('/calculators/', 'Calculators'), ('/academy/', 'Excel Academy'), ('/fix/', 'Fix of the day'), ('/this-or-that/', 'This or That'),
         ('/demo/', 'Live demos'), (CHECKER, 'Free Checker'), (SHOP, 'Shop')]
 
 
@@ -144,7 +148,7 @@ def player(l, depth='../img/'):
     return f'<div class="play" data-yt="{esc(l["yt"])}" data-id="{esc(l["id"])}" data-title="{esc(l["title"])}"><button type="button" aria-label="Play the video: {esc(l["title"])}"><img src="{depth}{l["id"]}.jpg" alt="" width="800" height="450">{TRI}</button></div>'
 
 
-urls = ['/', '/academy/', '/academy/all/', '/academy/sage-dashboard/', '/this-or-that/', '/fix/', '/demo/', '/follow/']
+urls = ['/', '/academy/', '/academy/all/', '/academy/sage-dashboard/', '/this-or-that/', '/fix/', '/demo/', '/follow/', '/calculators/']
 HELP = {'prices': ('Pricing &amp; Profit Calculator', 'Bp6RI'), 'run': ('Cash Flow Forecast', 'qBaPI'), 'build': ('Business Budget', 'bVoJe'), 'dates': ('Rota &amp; Extra Hours Planner', '637H2')}
 missing = []
 for c in COURSES:
@@ -199,6 +203,37 @@ body = f'''<p class="crumb"><a href="../">Excel Academy</a></p><h1>All {len(LESS
 <div class="jump">{''.join(f'<a href="#{c["id"]}">{esc(c["title"])}</a>' for c in live)}</div>
 ''' + ''.join(f'<section><h2 id="{c["id"]}">{esc(c["title"])}</h2><ul class="list">' + ''.join(f'<li><a href="../{l["id"]}/">{esc(l["title"])}<small>{esc(l["topic"])}</small></a></li>' for l in LESSONS if l['course'] == c['id']) + '</ul></section>\n' for c in live) + '<div style="height:40px"></div>' + OFFER + f'<p class="fine">{esc(FINE)}</p>'
 write('academy/all/index.html', page('/academy/all/', f'All {len(LESSONS)} free Excel lessons | Checkerz', 'Every free Checkerz Excel lesson in one list: totals, VAT, dates, charts, lookups, fixes and more. Each has a short video and written steps.', body, '/assets/og/academy.jpg', here='', home='/academy/', label='Excel Academy'))
+
+# ---------- calculators ----------
+CHEAD = '<link rel="stylesheet" href="/assets/calc.css">\n'
+JOIN = f'''<aside class="cz-offer" aria-label="Free from Checkerz"><div><b>Want the next free tool?</b><p>Leave your email in the shop and we'll send new free tools and tax dates. It's optional, and you can stop at any time.</p><a href="{SIGNUP}">Join the list</a></div><div><b>Free: Pay Yourself &amp; Making Tax Digital Checker</b><p>Two quick answers in Excel: how to pay yourself, and whether Making Tax Digital affects you.</p><a href="{CHECKER}">Get it free</a></div></aside>'''
+for c in CALCS:
+    url = f'/calculators/{c["id"]}/'
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Free calculators', 'item': SITE + '/calculators/'}, {'@type': 'ListItem', 'position': 2, 'name': c['name'], 'item': SITE + url}]},
+        {'@type': 'WebApplication', 'name': c['name'], 'description': c['text'], 'url': SITE + url, 'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Any', 'inLanguage': 'en-GB', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'GBP'}, 'publisher': {'@type': 'Organization', 'name': 'Checkerz', 'url': SITE + '/'}}]}
+    head = CHEAD + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c') + '</script>\n<script src="/assets/calc.js" defer></script>\n'
+    n = c['next']
+    others = ''.join(f'<li><a href="../{x["id"]}/">{esc(x["name"])}<small>{esc(x["card"])}</small></a></li>' for x in CALCS if x is not c)
+    body = f'''<div class="cx"><p class="crumb"><a href="../">Free calculators</a></p><h1>{c["h1"]}</h1>
+<p class="lead">{c["lead"]}</p>
+<div class="calc"><form data-calc="{c["calc"]}">{c["form"]}</form>
+<div class="ans" aria-live="polite"><p class="k" id="k"></p><p class="big" id="big"></p><div id="pic"></div><ul id="rows"></ul><p class="k" id="note"></p></div></div>
+<p class="fine" style="margin:0">Nothing you type leaves your device. <noscript>This calculator needs JavaScript switched on.</noscript></p>
+<div class="next"><div><h2>{n[0]}</h2><p>{n[1]}</p></div><a class="btn go" href="{SHOP}/b/{n[2]}">{n[3]}</a></div>
+<article class="les">{c["body"]}
+<h2>Where the rules come from</h2><p>{" · ".join(f'<a href="{u}">{esc(t)}</a>' for t, u in c["src"])}. Checked on 2 January 2027.</p></article>
+<h2>More free calculators</h2><ul class="list">{others}</ul></div>
+<div style="height:34px"></div>
+{JOIN}
+<p class="fine">{c["fine"]}</p>'''
+    write(f'calculators/{c["id"]}/index.html', page(url, c['title'], c['text'], body, here='/calculators/', home='/calculators/', label='Free calculators', head=head))
+    urls.append(url)
+body = f'''<div class="cx"><div style="height:30px"></div><h1>Free UK business calculators</h1>
+<p class="lead">Quick answers for small businesses, landlords and employers. No sign-up, and nothing you type leaves your device.</p>
+<div class="tiles">{''.join(f'<a href="{c["id"]}/"><h2>{esc(c["name"])}</h2><p>{esc(c["card"])}</p></a>' for c in CALCS)}</div></div>
+<div style="height:40px"></div>{JOIN}<p class="fine">General information, not tax, legal or financial advice.</p>'''
+write('calculators/index.html', page('/calculators/', 'Free UK Business Calculators: Holiday, Profit Margin, MTD | Checkerz', 'Free UK calculators for small businesses: holiday entitlement, profit margin and markup, and a Making Tax Digital threshold checker. No sign-up needed.', body, here='/calculators/', label='Free calculators', head=CHEAD))
 
 # ---------- demo gallery ----------
 PRODUCTS = [p for p in json.loads(read('data/products.json')) if p.get('from', '') <= TODAY and not (p.get('until') and p['until'] <= TODAY)]

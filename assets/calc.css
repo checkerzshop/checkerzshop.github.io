@@ -1,0 +1,33 @@
+/* Free calculators */
+.calc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);margin:0 0 12px}
+.calc form{padding:clamp(18px,3vw,30px);display:grid;gap:18px;align-content:start}
+.ans{padding:clamp(20px,3vw,32px);background:#0e0e10;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.calc fieldset{border:0;margin:0;padding:0}.calc legend,.calc label.q{display:block;padding:0;font-weight:600;margin-bottom:8px}
+.calc small{display:block;color:var(--mut);font-size:13.5px;font-weight:400;line-height:1.45;margin-top:5px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative;flex:1 1 auto}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:var(--panel2)}
+.pick input:checked+span{background:var(--gold);border-color:var(--gold);color:#111;font-weight:600}.pick input:focus-visible+span{outline:3px solid var(--gold2);outline-offset:3px}
+.in{display:flex;align-items:center;max-width:260px;border:1px solid #6d6344;border-radius:10px;background:#0e0e10;padding:0 14px}.in:focus-within{outline:3px solid var(--gold2);outline-offset:2px}
+.in b{color:var(--gold2);font-weight:600}.in input{flex:1;width:100%;min-height:48px;border:0;background:none;color:var(--ink);font:600 18px/1 Montserrat,sans-serif;padding:0 6px;outline:0;font-variant-numeric:tabular-nums}
+.ans .k{color:var(--mut);font-size:15px;margin:0}.ans .big{font:700 clamp(42px,6vw,66px)/1 var(--serif);color:var(--gold2);margin:0;overflow-wrap:anywhere}.ans .big.word{font-size:clamp(32px,4.2vw,46px)}
+.ans p{margin:0}.ans ul{margin:0;padding:0;list-style:none}.ans li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}.ans li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sq{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:330px}.sq i{aspect-ratio:1;border-radius:5px;background:linear-gradient(90deg,var(--gold) var(--f),#26241f var(--f))}
+.bar{display:flex;height:42px;border-radius:8px;overflow:hidden;background:#26241f}.bar i{display:block;transition:flex-basis .25s}.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut)}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}
+.when{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.when span{border-top:4px solid #38342a;padding-top:8px;font-size:14px;color:var(--mut);line-height:1.35}.when b{display:block;color:inherit}.when .on{border-color:var(--gold);color:var(--gold2)}
+.yr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.yr label{font-size:14px;color:var(--mut)}.yr .in{margin-top:5px;max-width:none}
+.next{border:1px solid var(--gold);border-radius:16px;padding:22px;margin:30px 0;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}.next p{margin:6px 0 0;color:var(--mut);max-width:56ch}.next h2{margin:0}
+.les p,.les li{max-width:68ch}.les h3{font-size:23px;margin:22px 0 4px}.les table{border-collapse:collapse;width:100%;max-width:560px;margin:8px 0 18px;font-variant-numeric:tabular-nums}.les th,.les td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}.les th{color:var(--gold2)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}.tiles a{display:block;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-decoration:none;color:var(--ink)}.tiles a:hover{border-color:var(--gold)}.tiles h2{margin:0 0 8px;color:var(--gold2);font-size:29px}.tiles p{margin:0;color:var(--mut)}
+@media(max-width:780px){.calc{grid-template-columns:minmax(0,1fr)}.ans{border-left:0;border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media print{body{background:#fff;color:#111}.calc,.ans{background:#fff}}
+/* Metallic gold */
+:root{--metal:linear-gradient(135deg,#8f6a24 0%,#e3c069 22%,#fdf1c4 38%,#c4953a 54%,#f3dc96 72%,#9a7026 100%)}
+.calc,.next,.tiles a{border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--metal) border-box}
+.cx h1,.ans .big,.tiles h2{background:linear-gradient(100deg,#c4953a 0%,#fdf1c4 30%,#d8ae52 52%,#f7e6ae 74%,#b98a33 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cx .pick input:checked+span,.cx .btn.go{background:var(--metal);border-color:#c4953a;color:#15110a}
+.cx .sq i{background:linear-gradient(90deg,transparent var(--f),#26241f var(--f)),var(--metal)}
+.cx .bar .g,.cx .key .g{background:var(--metal)}
+.when .on{border-image:var(--metal) 1}
+@media print{.cx h1,.ans .big,.tiles h2{color:#111;background:none}}
+.cx h1,.ans .big,.tiles h2{padding-bottom:.14em}

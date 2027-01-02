@@ -3,7 +3,7 @@ name: Build the made pages
 on:
   push:
     branches: [main]
-    paths: ['academy/index.html', 'academy/sage-dashboard/index.html', 'index.html', 'this-or-that/index.html', 'data/**', 'tools/build.py']
+    paths: ['academy/index.html', 'academy/sage-dashboard/index.html', 'index.html', 'this-or-that/index.html', 'data/**', 'tools/build.py', 'tools/calcs.py']
   schedule:
     - cron: '23 3 * * *'
   workflow_dispatch:

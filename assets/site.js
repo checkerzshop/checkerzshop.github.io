@@ -8,7 +8,7 @@
   // Label links to the shop, so it's clear which page sent each visitor.
   const label = (e) => {
     const a = e.target.closest && e.target.closest('a[href]');
-    if (!a || !/(^|\.)payhip\.com$/.test(a.hostname)) return;
+    if (!a || !/(^|\.)payhip\.com$|^shop\.checkerz\.co\.uk$/.test(a.hostname)) return;
     const u = new URL(a.href);
     if (!u.searchParams.has('utm_source')) {
       u.searchParams.set('utm_source', 'checkerz-site');
