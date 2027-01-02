@@ -155,7 +155,8 @@ for c in COURSES:
         answer = n[0] if n else f'A short video lesson: {l["title"].lower()}.'
         plain = answer.replace('`', '')
         topic = '' if l['topic'] in VAGUE or l['topic'].lower() in l['title'].lower() else ': ' + l['topic']
-        title = f'{heading(l)}{topic} | Checkerz'
+        # Lead with the words people search for, e.g. "VLOOKUP in Excel: Find any price in a list"
+        title = f'{l["topic"]} in Excel: {l["title"]} | Checkerz' if topic and 'Excel' not in l['title'] and 'Excel' not in l['topic'] else f'{heading(l)}{topic} | Checkerz'
         near = [x for x in group[max(0, i - 2):i + 4] if x is not l][:4]
         st, tip = steps_html(k) if n else ('', '')
         ld = {'@context': 'https://schema.org', '@graph': [
