@@ -32,7 +32,7 @@ for u in re.findall(r'<loc>(.*?)</loc>', read('sitemap.xml')):
 
 for p in products:
     s = html.unescape(read(f'demo/{p["demo"]}/index.html'))
-    if f'payhip.com/b/{p["payhip"]}' not in s:
+    if f'shop.checkerz.co.uk/b/{p["payhip"]}' not in s:
         problems.append(f'demo/{p["demo"]}: shop link is not {p["payhip"]}')
     if p['price'] and f'£{p["price"]:.2f}' not in s:
         problems.append(f'demo/{p["demo"]}: price is not £{p["price"]:.2f}')

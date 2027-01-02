@@ -17,9 +17,9 @@ Don't edit the made pages by hand. Change the list, then run this.
 import datetime, html, json, os, re, sys
 
 SITE = 'https://checkerzshop.github.io'   # change this one line if the site gets its own address
-SHOP = 'https://payhip.com/Checkerz'
+SHOP = 'https://shop.checkerz.co.uk'
 SIGNUP = SHOP + '#content-section-oWVRMJO4WA'
-CHECKER = 'https://payhip.com/b/yDiG2'
+CHECKER = 'https://shop.checkerz.co.uk/b/yDiG2'
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 TODAY = datetime.date.today().isoformat()
 esc = lambda s: html.escape(str(s), quote=True)
@@ -169,7 +169,7 @@ for c in COURSES:
             ld['@graph'].append({'@type': 'VideoObject', 'name': heading(l), 'description': plain, 'thumbnailUrl': [f'{SITE}/academy/img/{k}.jpg'], 'uploadDate': when, 'duration': f'PT{secs // 60}M{secs % 60}S', 'embedUrl': f'https://www.youtube-nocookie.com/embed/{l["yt"]}', 'url': SITE + url, 'inLanguage': 'en-GB'})
         head = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c') + '</script>\n'
         h = HELP.get(c['id'])
-        done = f'<p>Rather have it ready-made? The <a href="https://payhip.com/b/{h[1]}">{h[0]}</a> does the sums for you.</p>' if h else ''
+        done = f'<p>Rather have it ready-made? The <a href="https://shop.checkerz.co.uk/b/{h[1]}">{h[0]}</a> does the sums for you.</p>' if h else ''
         go = f'<a class="btn go" href="../{group[i + 1]["id"]}/">Next: {esc(group[i + 1]["title"])}</a>' if i + 1 < len(group) else '<a class="btn go" href="../">Choose another topic</a>'
         related = ('<h2>More like this</h2><ul class="list">' + ''.join(f'<li><a href="../{x["id"]}/">{esc(x["title"])}<small>{esc(x["topic"])}</small></a></li>' for x in near) + '</ul>') if near else ''
         body = f'''<p class="crumb"><a href="../">Excel Academy</a> › <a href="../#topic-{c["id"]}">{esc(c["title"])}</a></p>
@@ -204,7 +204,7 @@ groups.sort(key=lambda g: g != 'Free')
 def card(p):
     price = f'£{p["price"]:.2f}' if p['price'] else 'Free'
     pic = f'thumbs/{p["demo"]}.webp' if os.path.exists(f'demo/thumbs/{p["demo"]}.webp') else f'{p["demo"]}/1.webp'
-    return f'<div class="card"><a href="{p["demo"]}/"><img src="{pic}" alt="" width="640" height="400" loading="lazy"><h3>{esc(p["name"])}</h3><p>{esc(p["text"])}</p></a><div class="buy"><a href="{p["demo"]}/" aria-label="Try the {esc(p["name"])} demo">Try the demo</a><a href="https://payhip.com/b/{p["payhip"]}" aria-label="{esc(p["name"])}: {price} in the shop">{price}</a></div></div>'
+    return f'<div class="card"><a href="{p["demo"]}/"><img src="{pic}" alt="" width="640" height="400" loading="lazy"><h3>{esc(p["name"])}</h3><p>{esc(p["text"])}</p></a><div class="buy"><a href="{p["demo"]}/" aria-label="Try the {esc(p["name"])} demo">Try the demo</a><a href="https://shop.checkerz.co.uk/b/{p["payhip"]}" aria-label="{esc(p["name"])}: {price} in the shop">{price}</a></div></div>'
 
 
 slug = lambda g: re.sub(r'[^a-z]+', '-', g.lower())
