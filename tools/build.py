@@ -113,6 +113,8 @@ for line in read('data/lesson-notes.txt').splitlines():
         NOTES[k] = (answer, steps.split(' // '), tip)
 VIDEOS = json.loads(read('data/videos.json'))
 code = lambda s: re.sub(r'`([^`]+)`', r'<code>\1</code>', esc(s))
+# Titles set by hand, where Google shows what people really type
+SEARCH = {'circular': 'How to find a circular reference in Excel and fix it', 'hyperlink': 'How to hyperlink in Excel: Add a link to a cell', 'recover': 'How to recover an unsaved Excel file'}
 VAGUE = {'One short formula', 'A quick recap', 'Start here', 'Your first list', 'Dates that fill themselves in', 'Error checking', 'Linked sheets'}
 
 
@@ -157,6 +159,8 @@ for c in COURSES:
         topic = '' if l['topic'] in VAGUE or l['topic'].lower() in l['title'].lower() else ': ' + l['topic']
         # Lead with the words people search for, e.g. "VLOOKUP in Excel: Find any price in a list"
         title = f'{l["topic"]} in Excel: {l["title"]} | Checkerz' if topic and 'Excel' not in l['title'] and 'Excel' not in l['topic'] else f'{heading(l)}{topic} | Checkerz'
+        if k in SEARCH:
+            title = f'{SEARCH[k]} | Checkerz'
         near = [x for x in group[max(0, i - 2):i + 4] if x is not l][:4]
         st, tip = steps_html(k) if n else ('', '')
         ld = {'@context': 'https://schema.org', '@graph': [
